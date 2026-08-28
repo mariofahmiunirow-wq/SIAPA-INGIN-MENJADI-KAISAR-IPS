@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAPA INGIN MENJADI KAISAR IPS !!!</title>
+<meta name="description" content="Game kuis interaktif edukatif: SIAPA INGIN MENJADI KAISAR IPS !!!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.youtube.com/iframe_api"></script>
+<style>
+/* ═══════════════════════════════════════════
+   CSS RESET & VARIABLES
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy-deep: #070d24;
+  --navy: #0d173d;
+  --navy-mid: #142256;
+  --navy-light: #1e3276;
+  --navy-lighter: #2a439c;
+  --gold: #ffd700;
+  --gold-dim: #e6b800;
+  --gold-bright: #ffe55a;
+  --gold-pale: #fff5c0;
+  --cyan: #00e5ff;
+  --cyan-dim: #00b4d8;
+  --cyan-bright: #48f3ff;
+  --green: #00ff88;
+  --green-soft: #00e676;
+  --green-bg: rgba(0,255,136,0.18);
+  --red: #ff3355;
+  --red-bg: rgba(255,51,85,0.18);
+  --purple: #b366ff;
+  --pink: #ff66cc;
+  --white: #ffffff;
+  --glass: rgba(16, 28, 75, 0.88);
+  --glass-light: rgba(26, 44, 110, 0.75);
+  --glass-border: rgba(0, 229, 255, 0.22);
+  --glass-border-active: rgba(255, 215, 0, 0.45);
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Outfit', 'Inter', sans-serif;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html { font-size: 16.5px; }
+body {
+  font-family: var(--font-body);
+  background: radial-gradient(circle at 50% 30%, #101d4a 0%, #080f2b 60%, #040817 100%);
+  color: var(--white);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATED BACKGROUND — STAGE LIGHTS
+   ═══════════════════════════════════════════ */
+#bg-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+}
+
+.stage-light {
+  position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+  filter: blur(100px);
+}
+.stage-light--1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,215,0,0.18) 0%, rgba(255,149,0,0.08) 45%, transparent 70%);
+  top: -200px; left: 50%; transform: translateX(-50%);
+  animation: stage-pulse 4s ease-in-out infinite;
+}
+.stage-light--2 {
+  width: 450px; height: 450px;
+  background: radial-gradient(circle, rgba(0,229,255,0.15) 0%, rgba(0,160,176,0.05) 50%, transparent 70%);
+  bottom: -100px; left: -100px;
+  animation: stage-drift 7s ease-in-out infinite alternate;
+}
+.stage-light--3 {
+  width: 450px; height: 450px;
+  background: radial-gradient(circle, rgba(255,110,199,0.12) 0%, rgba(168,85,247,0.08) 50%, transparent 70%);
+  bottom: -100px; right: -100px;
+  animation: stage-drift 9s ease-in-out infinite alternate-reverse;
+}
+.stage-light--4 {
+  width: 800px; height: 350px;
+  background: radial-gradient(ellipse, rgba(0,255,136,0.06) 0%, rgba(0,229,255,0.04) 40%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  animation: stage-breathe 6s ease-in-out infinite;
+}
+
+@keyframes stage-pulse {
+  0%, 100% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+}
+@keyframes stage-drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(45px, -25px); }
+}
+@keyframes stage-breathe {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* Vignette overlay */
+.vignette {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(3,6,15,0.65) 100%);
+}
+
+/* ═══════════════════════════════════════════
+   SCREENS
+   ═══════════════════════════════════════════ */
+.screen {
+  position: fixed; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0.8rem;
+  opacity: 1;
+  overflow-y: auto;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.screen.hidden {
+  opacity: 0; pointer-events: none; transform: scale(0.95);
+}
+
+/* ═══════════════════════════════════════════
+   START SCREEN — VIBRANT & COMPACT
+   ═══════════════════════════════════════════ */
+.start-container {
+  text-align: center; max-width: 640px; width: 100%;
+  margin: auto;
+  padding: 0.4rem;
+  animation: grand-entrance 1s ease-out;
+}
+@keyframes grand-entrance {
+  0% { opacity: 0; transform: translateY(40px) scale(0.94); }
+  60% { opacity: 1; transform: translateY(-6px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.crown-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+.crown-icon {
+  font-size: 3rem;
+  line-height: 1;
+  animation: crown-float 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.7));
+}
+.crown-sparkle {
+  font-size: 1.4rem;
+  animation: sparkle-twinkle 1.5s ease-in-out infinite alternate;
+}
+@keyframes crown-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+  50% { transform: translateY(-8px) rotate(3deg) scale(1.08); }
+}
+@keyframes sparkle-twinkle {
+  0% { opacity: 0.3; transform: scale(0.7) rotate(0deg); }
+  100% { opacity: 1; transform: scale(1.2) rotate(45deg); filter: drop-shadow(0 0 10px #ffd700); }
+}
+
+.start-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #fff3b0 0%, #ffd700 30%, #ff9500 60%, #00e5ff 100%);
+  background-size: 250% 250%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: title-shimmer 3.5s ease-in-out infinite;
+  line-height: 1.15; margin-bottom: 0.35rem;
+  text-shadow: 0 0 30px rgba(255,215,0,0.2);
+}
+@keyframes title-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.start-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 1.5vw, 0.88rem);
+  color: var(--gold-pale);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+  background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(0,229,255,0.1));
+  border: 1px solid rgba(255,215,0,0.3);
+  padding: 0.25rem 1.1rem;
+  border-radius: 30px;
+  box-shadow: 0 0 15px rgba(0,229,255,0.12), inset 0 0 10px rgba(255,215,0,0.06);
+}
+.start-subtitle::before {
+  content: '✨';
+  font-size: 0.85rem;
+}
+
+/* Player input box */
+.player-input-card {
+  background: linear-gradient(145deg, rgba(14,21,56,0.85), rgba(8,13,34,0.92));
+  border: 1px solid rgba(255,215,0,0.25);
+  border-radius: var(--radius);
+  padding: 0.65rem 1rem;
+  backdrop-filter: blur(20px);
+  margin-bottom: 0.75rem;
+  text-align: left;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35), 0 0 20px rgba(255,215,0,0.08);
+}
+.player-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.5px;
+}
+.player-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.player-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  font-size: 1rem;
+  color: var(--cyan);
+  pointer-events: none;
+}
+.player-name-input {
+  width: 100%;
+  padding: 0.55rem 0.85rem 0.55rem 2.4rem;
+  background: rgba(6, 10, 30, 0.8);
+  border: 1.5px solid rgba(0, 229, 255, 0.35);
+  border-radius: 10px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  outline: none;
+  transition: var(--transition);
+}
+.player-name-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.3), inset 0 0 8px rgba(0,229,255,0.12);
+  background: rgba(14, 21, 56, 0.95);
+}
+.player-name-input::placeholder {
+  color: rgba(240, 240, 245, 0.35);
+  font-weight: 400;
+  font-size: 0.82rem;
+}
+
+/* Feature grid */
+.start-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.feature-card {
+  background: linear-gradient(135deg, rgba(14,21,56,0.7), rgba(20,28,70,0.5));
+  border: 1px solid rgba(255,215,0,0.12);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  backdrop-filter: blur(15px);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: var(--transition);
+}
+.feature-card:hover {
+  border-color: rgba(0,229,255,0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0,229,255,0.12);
+}
+.feature-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.feature-text-group {
+  display: flex;
+  flex-direction: column;
+}
+.feature-title {
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--gold);
+  line-height: 1.2;
+}
+.feature-desc {
+  font-size: 0.65rem;
+  color: rgba(240,240,245,0.6);
+  line-height: 1.25;
+  margin-top: 0.1rem;
+}
+
+/* Action button rows */
+.start-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.start-btn-group {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-start {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.75rem 2.2rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ffe44d, #ffd700 50%, #e6a800);
+  color: var(--navy-deep);
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.35), 0 4px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.4);
+  transition: var(--transition-bounce);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn-start:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.5), 0 6px 18px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.btn-start:active { transform: translateY(0) scale(0.98); }
+.btn-start::after {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+.btn-dashboard {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.75rem 1.6rem;
+  border: 1.5px solid rgba(0, 229, 255, 0.4);
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(14,21,56,0.85));
+  color: var(--cyan-bright);
+  box-shadow: 0 0 20px rgba(0,229,255,0.18);
+  transition: var(--transition-bounce);
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn-dashboard:hover {
+  background: linear-gradient(135deg, rgba(0,229,255,0.3), rgba(14,21,56,0.95));
+  border-color: var(--cyan);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 0 30px rgba(0,229,255,0.35);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════
+   GAME SCREEN — REFINED & BRIGHT LAYOUT
+   ═══════════════════════════════════════════ */
+.game-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+  width: 100%; max-width: 1200px;
+  height: 100%;
+  max-height: 100dvh;
+  padding: 0.6rem;
+}
+
+/* ── Top bar ── */
+.game-topbar {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.4rem 1.2rem;
+  background: linear-gradient(135deg, rgba(20,35,92,0.95), rgba(12,22,62,0.9));
+  border: 1.5px solid rgba(0, 229, 255, 0.35);
+  border-radius: var(--radius); backdrop-filter: blur(25px);
+  position: relative; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.game-topbar::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent);
+}
+
+.game-logo {
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 900;
+  background: linear-gradient(90deg, #ffe55a, #00e5ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  text-shadow: 0 0 20px rgba(255,215,0,0.3);
+}
+.game-level-badge {
+  font-size: 0.82rem; font-weight: 700;
+  background: linear-gradient(135deg, rgba(30,50,118,0.9), rgba(16,28,75,0.9));
+  border: 1.5px solid rgba(0, 229, 255, 0.4);
+  border-radius: 25px; padding: 0.35rem 1.2rem;
+  color: var(--cyan-bright);
+  box-shadow: 0 0 15px rgba(0,229,255,0.15);
+}
+
+/* ── 1-Minute Countdown Timer ── */
+.game-timer-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: linear-gradient(135deg, rgba(30,50,118,0.9), rgba(16,28,75,0.9));
+  border: 1.5px solid rgba(0, 229, 255, 0.4);
+  border-radius: 25px;
+  padding: 0.35rem 0.95rem;
+  color: var(--cyan-bright);
+  font-weight: 800;
+  font-size: 0.88rem;
+  box-shadow: 0 0 15px rgba(0,229,255,0.15);
+  transition: all 0.3s ease;
+}
+.game-timer-badge .timer-icon {
+  font-size: 1rem;
+}
+.game-timer-badge .timer-text {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--gold-bright);
+  min-width: 22px;
+  text-align: center;
+}
+.game-timer-badge .timer-sec {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.7);
+}
+.game-timer-badge.warning {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(255,51,85,0.22);
+  box-shadow: 0 0 25px rgba(255,51,85,0.5);
+  animation: timer-pulse 0.6s infinite alternate;
+}
+.game-timer-badge.warning .timer-text {
+  color: #ff3355;
+  text-shadow: 0 0 10px rgba(255,51,85,0.7);
+}
+@keyframes timer-pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+@keyframes badge-tick-pop {
+  0% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.game-timer-badge.tick-pulse {
+  animation: badge-tick-pop 0.22s ease-out;
+}
+
+.sound-toggle-btn {
+  background: rgba(30, 50, 118, 0.8);
+  border: 1.5px solid rgba(0, 229, 255, 0.4);
+  color: var(--cyan-bright);
+  font-size: 0.95rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-bounce);
+  box-shadow: 0 0 12px rgba(0,229,255,0.15);
+}
+.sound-toggle-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--gold);
+  background: rgba(40, 70, 160, 0.9);
+}
+
+.bgm-toggle-btn {
+  background: linear-gradient(135deg, rgba(255,215,0,0.18), rgba(0,229,255,0.12));
+  border: 1.5px solid rgba(255, 215, 0, 0.45);
+  color: var(--gold-bright);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: var(--transition-bounce);
+  box-shadow: 0 0 12px rgba(255,215,0,0.15);
+  font-family: var(--font-body);
+}
+.bgm-toggle-btn:hover {
+  transform: scale(1.05);
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, rgba(255,215,0,0.3), rgba(0,229,255,0.25));
+  color: #fff;
+}
+.bgm-toggle-btn.off {
+  opacity: 0.6;
+  border-color: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.6);
+  background: rgba(20,28,70,0.5);
+}
+
+/* ── Lifelines ── */
+.lifelines { display: flex; gap: 0.7rem; }
+.lifeline-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(145deg, #1e3276, #142256);
+  border: 2px solid var(--gold);
+  color: var(--gold-bright); font-size: 1.2rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition-bounce); position: relative;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.35), 0 0 15px rgba(255,215,0,0.25);
+}
+.lifeline-btn::before {
+  content: ''; position: absolute; inset: -3px; border-radius: 50%;
+  background: conic-gradient(var(--gold), var(--cyan), var(--gold));
+  z-index: -1; opacity: 0;
+  transition: opacity 0.3s;
+}
+.lifeline-btn:hover:not(:disabled)::before { opacity: 0.8; }
+.lifeline-btn:hover:not(:disabled) {
+  transform: scale(1.15) translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 215, 0, 0.4);
+  border-color: #fff;
+}
+.lifeline-btn:disabled {
+  opacity: 0.25; cursor: not-allowed; border-color: #333;
+  background: #0d173d;
+}
+.lifeline-btn:disabled::after {
+  content: '✕'; position: absolute; font-size: 1.6rem;
+  color: var(--red); opacity: 0.8;
+}
+.lifeline-btn .tooltip {
+  position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);
+  font-size: 0.68rem; font-weight: 700; white-space: nowrap; background: #070d24;
+  padding: 3px 10px; border-radius: 6px; border: 1px solid var(--cyan);
+  opacity: 0; transition: opacity 0.2s; pointer-events: none;
+  font-family: var(--font-body); color: var(--gold-pale);
+}
+.lifeline-btn:hover:not(:disabled) .tooltip { opacity: 1; }
+
+.topbar-actions { display: flex; gap: 0.5rem; }
+.walkaway-btn {
+  background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(0,229,255,0.08));
+  border: 1.5px solid rgba(0, 229, 255, 0.45);
+  color: var(--cyan-bright); font-size: 0.78rem; padding: 0.4rem 1.1rem;
+  border-radius: 8px; cursor: pointer; font-family: var(--font-body);
+  transition: var(--transition); font-weight: 700;
+}
+.walkaway-btn:hover { background: rgba(0, 229, 255, 0.3); border-color: var(--cyan); color: #fff; }
+.quit-btn {
+  background: transparent; border: 1.5px solid rgba(255,51,85,0.45);
+  color: #ff6677; font-size: 0.78rem; padding: 0.4rem 1.1rem;
+  border-radius: 8px; cursor: pointer; font-family: var(--font-body); font-weight: 700;
+  transition: var(--transition);
+}
+.quit-btn:hover { background: rgba(255,51,85,0.2); color: var(--red); }
+
+/* ── Level Ladder — BRIGHT & VIBRANT DESIGN ── */
+.level-ladder {
+  background: linear-gradient(180deg, rgba(20,35,92,0.92), rgba(12,20,58,0.96));
+  border: 1.5px solid rgba(0, 229, 255, 0.3);
+  border-radius: var(--radius-lg); backdrop-filter: blur(25px);
+  padding: 0.35rem 0.35rem;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+/* Connecting line */
+.level-ladder::after {
+  content: ''; position: absolute; left: 30px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--cyan), rgba(0,229,255,0.2));
+  opacity: 0.35; border-radius: 1px; z-index: 0;
+}
+
+.level-item {
+  display: flex; align-items: center; gap: 0.45rem;
+  padding: 0.22rem 0.5rem; border-radius: 8px;
+  font-size: 0.78rem; font-weight: 600;
+  transition: all 0.35s ease;
+  color: rgba(255, 255, 255, 0.75);
+  position: relative; z-index: 1;
+  flex-shrink: 0;
+}
+.level-item .level-num {
+  width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 0.68rem; flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(0, 229, 255, 0.15);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: #fff;
+  transition: var(--transition);
+}
+.level-item .level-name {
+  flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.level-item .level-icon {
+  font-size: 0.9rem; flex-shrink: 0;
+}
+
+/* Safe level markers */
+.level-item.safe {
+  color: var(--gold-bright);
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(255,215,0,0.3);
+}
+.level-item.safe .level-num {
+  background: linear-gradient(135deg, #ffd700, #ff9500);
+  border-color: #ffe55a;
+  color: #070d24;
+  font-weight: 900;
+  box-shadow: 0 0 8px rgba(255,215,0,0.4);
+}
+
+/* Current level — Glowing Electric Gold/Cyan */
+.level-item.current {
+  background: linear-gradient(90deg, rgba(0,229,255,0.25), rgba(255,215,0,0.2), rgba(0,229,255,0.1));
+  color: #ffffff;
+  font-weight: 900;
+  border: 1.5px solid #00e5ff;
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.35), inset 0 0 15px rgba(0,229,255,0.12);
+  animation: current-glow 1.8s ease-in-out infinite;
+}
+.level-item.current .level-num {
+  background: linear-gradient(135deg, #00e5ff, #ffd700);
+  border-color: #ffffff;
+  color: #070d24;
+  font-weight: 900;
+  box-shadow: 0 0 15px rgba(0,229,255,0.6);
+}
+@keyframes current-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(0, 229, 255, 0.25), inset 0 0 10px rgba(0,229,255,0.08); }
+  50% { box-shadow: 0 0 30px rgba(0, 229, 255, 0.45), inset 0 0 20px rgba(0,229,255,0.18); }
+}
+
+/* Passed levels */
+.level-item.passed {
+  color: rgba(72, 243, 255, 0.7);
+}
+.level-item.passed .level-num {
+  background: rgba(0, 229, 255, 0.2);
+  border-color: rgba(0, 229, 255, 0.4);
+  color: var(--cyan-bright);
+}
+.level-item.safe.passed {
+  color: var(--green-soft);
+}
+.level-item.safe.passed .level-num {
+  background: rgba(0, 255, 136, 0.25);
+  border-color: var(--green-soft);
+  color: var(--green);
+}
+
+/* ── Question Area — LARGE & CRISP DESIGN ── */
+.question-area {
+  display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+  min-height: 0;
+}
+
+.question-number {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--gold-bright);
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: -0.4rem;
+  animation: fade-in 0.5s ease;
+  text-shadow: 0 0 15px rgba(255,215,0,0.3);
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.question-box {
+  position: relative;
+  background: linear-gradient(145deg, rgba(20,35,95,0.96), rgba(12,22,65,0.98));
+  border: 1.5px solid rgba(0, 229, 255, 0.4);
+  border-radius: var(--radius-xl); backdrop-filter: blur(25px);
+  padding: 1.8rem 2.5rem;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.65; font-weight: 600;
+  color: #ffffff;
+  text-align: center;
+  animation: question-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  min-height: 95px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 35px rgba(0,229,255,0.12);
+}
+/* Animated border glow */
+.question-box::before {
+  content: ''; position: absolute; inset: -1.5px; border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--gold), transparent, var(--cyan), transparent, var(--gold));
+  background-size: 400% 400%;
+  animation: border-flow 5s linear infinite;
+  z-index: -1;
+}
+.question-box::after {
+  content: ''; position: absolute; inset: 1.5px; border-radius: calc(var(--radius-xl) - 1.5px);
+  background: linear-gradient(145deg, rgba(20,35,95,0.98), rgba(12,22,65,0.99));
+  z-index: -1;
+}
+@keyframes border-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes question-in {
+  from { opacity: 0; transform: translateY(-20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Answer Options — LARGE & CRYSTAL CLEAR ── */
+.options-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+}
+
+.option-btn {
+  position: relative;
+  background: linear-gradient(135deg, rgba(22,38,102,0.92), rgba(15,26,72,0.95));
+  border: 1.5px solid rgba(0, 229, 255, 0.28);
+  border-radius: 50px; padding: 0.95rem 1.4rem;
+  color: #ffffff; font-size: 1rem;
+  cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 0.85rem;
+  transition: var(--transition);
+  font-family: var(--font-body); font-weight: 600;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+}
+/* Subtle gradient sweep on hover */
+.option-btn::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,215,0,0.12) 50%, transparent 100%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.option-btn:hover:not(:disabled)::before { opacity: 1; }
+.option-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 6px 25px rgba(255, 215, 0, 0.2), 0 0 35px rgba(0,229,255,0.15);
+  background: linear-gradient(135deg, rgba(28,48,125,0.95), rgba(18,32,90,0.98));
+}
+.option-btn:disabled { cursor: default; }
+
+.option-letter {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, #ffd700, #ff9500);
+  color: #070d24;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 900; font-size: 0.95rem;
+  flex-shrink: 0; transition: var(--transition);
+  border: 1.5px solid #ffe55a;
+  box-shadow: 0 0 10px rgba(255,215,0,0.35);
+}
+.option-text { flex: 1; line-height: 1.45; }
+
+/* ── Answer Animations ── */
+.option-btn.selected {
+  border-color: var(--gold);
+  background: rgba(255, 215, 0, 0.1);
+  animation: pulse-select 0.8s ease;
+}
+.option-btn.selected .option-letter {
+  background: var(--gold);
+  color: var(--navy-deep);
+  box-shadow: 0 0 15px rgba(255,215,0,0.4);
+}
+@keyframes pulse-select {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.03); }
+  50% { transform: scale(0.99); }
+  100% { transform: scale(1); }
+}
+
+.option-btn.correct {
+  border-color: var(--green);
+  background: linear-gradient(135deg, rgba(0,255,136,0.15), rgba(0,255,136,0.05));
+  box-shadow: 0 0 35px rgba(0, 255, 136, 0.2), inset 0 0 20px rgba(0,255,136,0.05);
+  animation: glow-correct 1.2s ease;
+}
+.option-btn.correct .option-letter {
+  background: linear-gradient(135deg, var(--green), var(--green-soft));
+  color: var(--navy-deep); border-color: transparent;
+  box-shadow: 0 0 20px rgba(0,255,136,0.5);
+}
+@keyframes glow-correct {
+  0% { box-shadow: 0 0 0 rgba(0, 255, 136, 0); }
+  30% { box-shadow: 0 0 50px rgba(0, 255, 136, 0.35), inset 0 0 25px rgba(0,255,136,0.1); }
+  100% { box-shadow: 0 0 35px rgba(0, 255, 136, 0.2), inset 0 0 20px rgba(0,255,136,0.05); }
+}
+
+.option-btn.wrong {
+  border-color: var(--red);
+  background: linear-gradient(135deg, rgba(255,51,68,0.15), rgba(255,51,68,0.05));
+  box-shadow: 0 0 35px rgba(255, 51, 68, 0.2);
+  animation: shake-wrong 0.6s ease;
+}
+.option-btn.wrong .option-letter {
+  background: var(--red); color: white; border-color: transparent;
+  box-shadow: 0 0 15px rgba(255,51,68,0.5);
+}
+@keyframes shake-wrong {
+  0%, 100% { transform: translateX(0); }
+  12% { transform: translateX(-10px) rotate(-1deg); }
+  25% { transform: translateX(10px) rotate(1deg); }
+  37% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  62% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+  87% { transform: translateX(-2px); }
+}
+
+.option-btn.eliminated {
+  opacity: 0.1; pointer-events: none;
+  border-color: transparent;
+  transform: scale(0.97);
+}
+
+/* ═══════════════════════════════════════════
+   MODALS — Glassmorphism Premium
+   ═══════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(3, 6, 15, 0.75);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+.modal-content {
+  background: linear-gradient(155deg, rgba(14,21,56,0.95), rgba(6,10,30,0.98));
+  border: 1px solid rgba(255,215,0,0.2);
+  border-radius: var(--radius-xl);
+  padding: 2.2rem 2.5rem;
+  max-width: 520px; width: 100%;
+  box-shadow: 0 0 80px rgba(255, 215, 0, 0.1), 0 20px 60px rgba(0,0,0,0.4);
+  transform: scale(0.85) translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+
+/* ── Dashboard Leaderboard Modal ── */
+.modal-content.modal-leaderboard {
+  max-width: 760px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 2rem;
+}
+.leaderboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.lb-stat-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.7rem;
+  text-align: center;
+}
+.lb-stat-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.lb-stat-lbl {
+  font-size: 0.62rem;
+  color: rgba(240,240,245,0.5);
+  margin-top: 0.15rem;
+}
+.lb-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 0.4rem;
+}
+.lb-tab-btn {
+  background: transparent;
+  border: none;
+  color: rgba(240,240,245,0.5);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.lb-tab-btn.active {
+  background: rgba(0,229,255,0.12);
+  color: var(--cyan-bright);
+  border: 1px solid rgba(0,229,255,0.3);
+}
+.leaderboard-scroll {
+  overflow-y: auto;
+  flex: 1;
+  max-height: 270px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(6,10,30,0.55);
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy-light) transparent;
+}
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  text-align: left;
+}
+.lb-table th {
+  position: sticky;
+  top: 0;
+  background: var(--navy-mid);
+  color: var(--gold-dim);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--glass-border);
+  z-index: 2;
+}
+.lb-table td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: rgba(240,240,245,0.85);
+}
+.lb-table tr:hover td {
+  background: rgba(255,215,0,0.04);
+}
+.lb-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.65rem;
+}
+.lb-rank-1 { background: var(--gold); color: var(--navy-deep); box-shadow: 0 0 10px rgba(255,215,0,0.4); }
+.lb-rank-2 { background: #d1d5db; color: var(--navy-deep); }
+.lb-rank-3 { background: #cd7f32; color: #fff; }
+.lb-status-tag {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 20px;
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+.lb-status-win { background: rgba(0,255,136,0.15); color: var(--green); border: 1px solid rgba(0,255,136,0.3); }
+.lb-status-safe { background: rgba(255,215,0,0.15); color: var(--gold); border: 1px solid rgba(255,215,0,0.3); }
+.lb-status-walk { background: rgba(0,229,255,0.15); color: var(--cyan); border: 1px solid rgba(0,229,255,0.3); }
+.lb-status-fail { background: rgba(255,51,68,0.15); color: var(--red); border: 1px solid rgba(255,51,68,0.3); }
+.lb-empty {
+  text-align: center;
+  padding: 2.2rem 1rem;
+  color: rgba(240,240,245,0.4);
+  font-size: 0.85rem;
+}
+.lb-footer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.8rem;
+}
+.btn-clear-history {
+  background: transparent;
+  border: 1px solid rgba(255,51,68,0.3);
+  color: rgba(255,51,68,0.7);
+  font-size: 0.68rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-clear-history:hover {
+  background: rgba(255,51,68,0.15);
+  color: var(--red);
+}
+
+.modal-title {
+  font-family: var(--font-display); font-size: 1.3rem;
+  color: var(--gold); text-align: center; margin-bottom: 1.2rem;
+}
+.modal-close {
+  display: block; margin: 0 auto;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold), #e6a800);
+  color: var(--navy-deep); border: none; border-radius: 50px;
+  padding: 0.65rem 2.5rem; font-family: var(--font-display);
+  font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  transition: var(--transition-bounce);
+  box-shadow: 0 0 20px rgba(255,215,0,0.15);
+}
+.modal-close:hover { transform: scale(1.06); box-shadow: 0 0 35px rgba(255, 215, 0, 0.3); }
+
+/* ── Audience poll ── */
+.poll-bars { display: flex; align-items: flex-end; justify-content: center; gap: 1.2rem; height: 180px; margin: 1rem 0; }
+.poll-bar-group { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; flex: 1; }
+.poll-bar-wrap {
+  width: 100%; height: 150px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background: rgba(255,255,255,0.03); border-radius: 8px 8px 0 0;
+  overflow: hidden;
+}
+.poll-bar {
+  width: 100%; border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, var(--cyan-bright), var(--cyan-dim));
+  transition: height 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 15px rgba(0,229,255,0.2);
+}
+.poll-percent { font-size: 0.9rem; font-weight: 700; color: var(--cyan-bright); }
+.poll-label {
+  font-family: var(--font-display); font-size: 0.9rem;
+  color: var(--gold); font-weight: 700;
+}
+
+/* ── Phone a friend ── */
+.phone-dialog { text-align: center; }
+.phone-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--cyan));
+  margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
+  animation: avatar-pulse 2s ease-in-out infinite;
+}
+@keyframes avatar-pulse {
+  0%, 100% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.35); }
+}
+.phone-name {
+  font-family: var(--font-display); font-size: 1.15rem;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.phone-message {
+  font-size: 0.95rem; line-height: 1.65;
+  background: rgba(0,229,255,0.04);
+  border-radius: var(--radius);
+  padding: 1.3rem; margin-bottom: 0.5rem;
+  border-left: 3px solid var(--cyan);
+  text-align: left;
+}
+.phone-confidence {
+  font-size: 0.9rem; color: var(--cyan-bright); margin-top: 0.8rem;
+  font-weight: 700;
+}
+.confidence-bar {
+  height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px;
+  margin-top: 0.5rem; overflow: hidden;
+}
+.confidence-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--green));
+  transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ═══════════════════════════════════════════
+   CHECKPOINT CELEBRATION — GRAND
+   ═══════════════════════════════════════════ */
+.checkpoint-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(3, 6, 15, 0.85);
+  backdrop-filter: blur(15px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.checkpoint-overlay.active { opacity: 1; pointer-events: auto; }
+
+.checkpoint-content {
+  text-align: center;
+  max-width: 500px;
+  padding: 2rem;
+}
+.checkpoint-content.animate {
+  animation: checkpoint-grand 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes checkpoint-grand {
+  0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  50% { transform: scale(1.05) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.checkpoint-shield {
+  width: 130px; height: 130px; margin: 0 auto 1.5rem;
+  background: linear-gradient(145deg, rgba(255,215,0,0.15), rgba(255,215,0,0.05));
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  box-shadow: 0 0 60px rgba(255,215,0,0.25), inset 0 0 30px rgba(255,215,0,0.1);
+  animation: shield-glow 2s ease-in-out infinite;
+  position: relative;
+}
+.checkpoint-shield::before {
+  content: ''; position: absolute; inset: -8px;
+  border: 2px solid rgba(255,215,0,0.2);
+  border-radius: 50%;
+  animation: shield-ring 3s linear infinite;
+}
+@keyframes shield-glow {
+  0%, 100% { box-shadow: 0 0 50px rgba(255,215,0,0.2), inset 0 0 25px rgba(255,215,0,0.08); }
+  50% { box-shadow: 0 0 80px rgba(255,215,0,0.35), inset 0 0 40px rgba(255,215,0,0.15); }
+}
+@keyframes shield-ring {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.checkpoint-stars {
+  font-size: 1.8rem; margin-bottom: 0.5rem;
+  animation: stars-twinkle 1s ease-in-out infinite alternate;
+}
+@keyframes stars-twinkle {
+  from { opacity: 0.6; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+.checkpoint-title {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold-pale), var(--gold-bright), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 0.5rem;
+  text-shadow: none;
+}
+.checkpoint-rank {
+  font-family: var(--font-display); font-size: 1.2rem;
+  color: var(--cyan-bright); margin-bottom: 1rem;
+}
+.checkpoint-message {
+  font-size: 0.95rem; color: rgba(240,240,245,0.7);
+  line-height: 1.6; margin-bottom: 1.5rem;
+  padding: 0 1rem;
+}
+.checkpoint-safe-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: linear-gradient(135deg, rgba(0,255,136,0.12), rgba(0,255,136,0.05));
+  border: 1px solid rgba(0,255,136,0.3);
+  border-radius: 50px; padding: 0.5rem 1.5rem;
+  font-size: 0.8rem; font-weight: 600;
+  color: var(--green);
+}
+.checkpoint-continue {
+  display: block; margin: 1.5rem auto 0;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--navy-deep); border: none; border-radius: 50px;
+  padding: 0.8rem 3rem; font-family: var(--font-display);
+  font-weight: 700; font-size: 1rem; cursor: pointer;
+  transition: var(--transition-bounce);
+  box-shadow: 0 0 25px rgba(255,215,0,0.2);
+  letter-spacing: 1px;
+}
+.checkpoint-continue:hover {
+  transform: scale(1.06); box-shadow: 0 0 40px rgba(255,215,0,0.35);
+}
+
+/* ── Level up (non-checkpoint) ── */
+.levelup-overlay {
+  position: fixed; inset: 0; z-index: 150;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(3, 6, 15, 0.5);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.levelup-overlay.active { opacity: 1; pointer-events: auto; }
+.levelup-content {
+  text-align: center;
+  animation: levelup-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes levelup-pop {
+  from { transform: scale(0.5) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.levelup-icon { font-size: 3.5rem; margin-bottom: 0.4rem; }
+.levelup-text {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+  color: var(--gold-bright);
+}
+.levelup-rank {
+  font-family: var(--font-display); font-size: 0.95rem;
+  color: var(--cyan); margin-top: 0.2rem;
+}
+
+/* ═══════════════════════════════════════════
+   RESULT SCREEN — DRAMATIC
+   ═══════════════════════════════════════════ */
+.result-container {
+  text-align: center; max-width: 580px;
+  animation: grand-entrance 0.8s ease-out;
+}
+.result-icon {
+  font-size: 4.6rem;
+  margin: 0 auto 1.2rem auto;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,215,0,0.22) 0%, rgba(14,24,68,0.7) 70%);
+  border: 2.5px solid rgba(255, 215, 0, 0.55);
+  box-shadow: 0 0 45px rgba(255, 215, 0, 0.35), inset 0 0 25px rgba(0, 229, 255, 0.2);
+  filter: drop-shadow(0 0 15px rgba(255,215,0,0.4));
+  animation: result-icon-pulse 2.8s ease-in-out infinite alternate;
+}
+@keyframes result-icon-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 35px rgba(255, 215, 0, 0.25); }
+  100% { transform: scale(1.06); box-shadow: 0 0 60px rgba(255, 215, 0, 0.5), inset 0 0 30px rgba(0, 229, 255, 0.35); }
+}
+.result-title {
+  font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 900; margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--gold-pale), var(--gold-bright), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.result-rank {
+  font-family: var(--font-display); font-size: 1.3rem; color: var(--cyan-bright);
+  margin-bottom: 0.5rem;
+}
+.result-detail {
+  font-size: 0.92rem; color: rgba(240,240,245,0.6);
+  margin-bottom: 2rem; line-height: 1.65; padding: 0 0.5rem;
+}
+.result-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  background: linear-gradient(145deg, rgba(14,21,56,0.8), rgba(8,13,34,0.9));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg); padding: 1.3rem;
+  backdrop-filter: blur(20px);
+}
+.stat-value {
+  font-family: var(--font-display); font-size: 2rem;
+  font-weight: 900; color: var(--gold);
+}
+.stat-label { font-size: 0.75rem; color: rgba(240,240,245,0.45); margin-top: 0.3rem; font-weight: 500; }
+
+.btn-restart {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+  padding: 0.85rem 2.2rem; border: 2px solid var(--gold); border-radius: 50px;
+  background: transparent; color: var(--gold); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  transition: var(--transition-bounce); letter-spacing: 0.5px;
+}
+.btn-restart:hover {
+  background: var(--gold); color: var(--navy-deep);
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.4);
+  transform: scale(1.05);
+}
+
+.btn-home {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+  padding: 0.85rem 2.2rem; border-radius: 50px;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(0, 140, 255, 0.3));
+  border: 2px solid var(--cyan); color: #fff; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  transition: var(--transition-bounce); letter-spacing: 0.5px;
+  box-shadow: 0 4px 20px rgba(0, 229, 255, 0.25);
+}
+.btn-home:hover {
+  background: linear-gradient(135deg, var(--cyan), #0099ff);
+  color: var(--navy-deep);
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(0, 229, 255, 0.5);
+}
+
+/* ═══════════════════════════════════════════
+   CONFETTI
+   ═══════════════════════════════════════════ */
+.confetti-container {
+  position: fixed; inset: 0; z-index: 250; pointer-events: none; overflow: hidden;
+}
+.confetti-piece {
+  position: absolute; width: 10px; height: 10px;
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(-10vh) rotate(0deg) scale(1); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(1080deg) scale(0.3); opacity: 0; }
+}
+
+/* Spotlight */
+.spotlight {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(0,255,136,0.06) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.8s;
+}
+.spotlight.active { opacity: 1; }
+.spotlight.spotlight-wrong {
+  background: radial-gradient(circle at 50% 50%, rgba(255,51,68,0.06) 0%, transparent 50%);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 860px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    padding: 0.5rem;
+    gap: 0.6rem;
+  }
+  .level-ladder {
+    flex-direction: row; overflow-x: auto; overflow-y: hidden;
+    padding: 0.5rem; gap: 3px;
+    border-radius: var(--radius);
+  }
+  .level-ladder::after { display: none; }
+  .level-item {
+    flex-direction: column; gap: 2px;
+    padding: 0.3rem 0.45rem; font-size: 0.58rem;
+    min-width: 52px; text-align: center; border-radius: 8px;
+  }
+  .level-item .level-num { width: 20px; height: 20px; font-size: 0.6rem; }
+  .level-item .level-name { white-space: nowrap; font-size: 0.52rem; }
+  .options-grid { grid-template-columns: 1fr; }
+  .question-box { padding: 1.2rem 1.5rem; font-size: 0.9rem; }
+  .option-btn { padding: 0.8rem 1.2rem; font-size: 0.85rem; border-radius: 16px; }
+  .game-topbar { flex-wrap: wrap; gap: 0.5rem; justify-content: center; padding: 0.5rem 0.8rem; }
+  .lifeline-btn { width: 46px; height: 46px; font-size: 1rem; }
+  .start-features { grid-template-columns: 1fr; }
+  .modal-content { padding: 1.5rem; }
+  .poll-bars { height: 130px; gap: 0.7rem; }
+  .checkpoint-shield { width: 100px; height: 100px; font-size: 3rem; }
+  .checkpoint-title { font-size: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .btn-start { font-size: 1.1rem; padding: 0.9rem 2.5rem; }
+  .game-logo { font-size: 0.85rem; }
+  .game-level-badge { font-size: 0.65rem; }
+}
+
+/* ═══════════════════════════════════════════
+   ACCESSIBILITY
+   ═══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Stage lighting effects -->
+<div class="stage-light stage-light--1"></div>
+<div class="stage-light stage-light--2"></div>
+<div class="stage-light stage-light--3"></div>
+<div class="stage-light stage-light--4"></div>
+<div class="vignette"></div>
+<div class="spotlight" id="spotlight"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- ══════════ START SCREEN ══════════ -->
+<div class="screen" id="screen-start">
+  <div class="start-container">
+    <div class="crown-wrapper">
+      <span class="crown-sparkle">✨</span>
+      <div class="crown-icon">👑</div>
+      <span class="crown-sparkle">✨</span>
+    </div>
+    <h1 class="start-title">SIAPA INGIN MENJADI<br>KAISAR IPS !!!</h1>
+    <p class="start-subtitle">Perancang: Mario Fahmi Syahrial</p>
+
+    <!-- Player Name Input -->
+    <div class="player-input-card">
+      <label for="player-name" class="player-label">👑 Nama Penantang Tahta:</label>
+      <div class="player-input-wrap">
+        <span class="player-input-icon">👤</span>
+        <input type="text" id="player-name" class="player-name-input" placeholder="Masukkan nama Anda (contoh: Raden Mario)..." maxlength="25" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="start-features">
+      <div class="feature-card">
+        <div class="feature-icon">⚔️</div>
+        <div class="feature-text-group">
+          <div class="feature-title">15 Level Kerajaan</div>
+          <div class="feature-desc">Rakyat Jelata → Kaisar 👑</div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎲</div>
+        <div class="feature-text-group">
+          <div class="feature-title">120 Soal Acak</div>
+          <div class="feature-desc">Beda tiap main dari 12 bagian</div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-text-group">
+          <div class="feature-title">2 Titik Aman</div>
+          <div class="feature-desc">Ksatria (Lv 5) & Adipati (Lv 10)</div>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <div class="feature-text-group">
+          <div class="feature-title">3 Bantuan Hebat</div>
+          <div class="feature-desc">50:50, Penonton, Telepon</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="start-actions">
+      <div class="start-btn-group">
+        <button class="btn-start" id="btn-start" onclick="handleStartGame()">
+          ⚔️ MULAI PETUALANGAN
+        </button>
+        <button class="btn-dashboard" onclick="openLeaderboard('top')">
+          📊 Papan Peringkat
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ GAME SCREEN ══════════ -->
+<div class="screen hidden" id="screen-game">
+  <div class="game-layout">
+    <div class="game-topbar">
+      <div class="game-logo">👑 KAISAR IPS</div>
+      <div class="game-level-badge" id="level-badge">
+        <span id="player-badge-text" style="color:var(--gold);font-weight:700;">Pemain</span> • Level 1 — Rakyat Jelata
+      </div>
+      <div class="game-timer-badge" id="timer-badge" title="Waktu berpikir 1 menit">
+        <span class="timer-icon">⏱️</span>
+        <span class="timer-text" id="timer-text">60</span><span class="timer-sec">s</span>
+      </div>
+      <div class="lifelines">
+        <button class="lifeline-btn" id="ll-5050" onclick="useFiftyFifty()" title="50:50">
+          <span>½</span>
+          <span class="tooltip">50:50</span>
+        </button>
+        <button class="lifeline-btn" id="ll-audience" onclick="useAskAudience()" title="Tanya Penonton">
+          <span>👥</span>
+          <span class="tooltip">Tanya Penonton</span>
+        </button>
+        <button class="lifeline-btn" id="ll-phone" onclick="usePhoneFriend()" title="Telepon Teman">
+          <span>📞</span>
+          <span class="tooltip">Telepon Teman</span>
+        </button>
+      </div>
+      <div class="topbar-actions">
+        <button class="bgm-toggle-btn" id="btn-bgm-toggle" onclick="toggleBgm()" title="Putar / Jeda Musik Latar Millionaire">🎵 Musik: ON</button>
+        <button class="sound-toggle-btn" id="btn-sound-toggle" onclick="toggleSound()" title="Aktif/Nonaktifkan Efek Suara">🔊</button>
+        <button class="walkaway-btn" onclick="walkAway()">🏳️ Mundur</button>
+        <button class="quit-btn" onclick="quitGame()">✕ Keluar</button>
+      </div>
+    </div>
+
+    <!-- HTML5 BGM Audio Player (GitHub & Local Compatible) -->
+    <audio id="bgm-audio" loop preload="auto">
+      <source src="bgm.mp3" type="audio/mpeg">
+      <source src="Who Wants to Be a Millionaire Music Loop for 1 Hour!.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="level-ladder" id="level-ladder"></div>
+
+    <div class="question-area">
+      <div class="question-number" id="question-number">SOAL 1 DARI 15</div>
+      <div class="question-box" id="question-text">Loading...</div>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ RESULT SCREEN ══════════ -->
+<div class="screen hidden" id="screen-result">
+  <div class="result-container">
+    <div class="result-icon" id="result-icon">👑</div>
+    <h2 class="result-title" id="result-title">Permainan Selesai!</h2>
+    <p class="result-rank" id="result-rank">Gelar: Ksatria</p>
+    <p class="result-detail" id="result-detail"></p>
+    <div class="result-stats">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-correct">0</div>
+        <div class="stat-label">Jawaban Benar</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-level">0</div>
+        <div class="stat-label">Level Tercapai</div>
+      </div>
+    </div>
+    <div class="start-btn-group" style="margin-top: 1.3rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem;">
+      <button class="btn-home" onclick="goToHome()" title="Kembali ke layar utama untuk ganti nama pemain">
+        🏠 BERANDA / GANTI NAMA
+      </button>
+      <button class="btn-restart" onclick="startGame()" title="Mainkan lagi langsung dengan nama ini">
+        ⚔️ MAIN LAGI
+      </button>
+      <button class="btn-dashboard" onclick="openLeaderboard('recent')" title="Lihat Riwayat & Papan Peringkat">
+        📊 RIWAYAT PERINGKAT
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LEADERBOARD MODAL ══════════ -->
+<div class="modal-overlay" id="modal-leaderboard">
+  <div class="modal-content modal-leaderboard">
+    <h3 class="modal-title">🏆 Papan Peringkat & Riwayat</h3>
+    
+    <div class="leaderboard-stats">
+      <div class="lb-stat-box">
+        <div class="lb-stat-val" id="stat-total-games">0</div>
+        <div class="lb-stat-lbl">Total Main</div>
+      </div>
+      <div class="lb-stat-box">
+        <div class="lb-stat-val" id="stat-best-title" style="font-size:0.95rem;">-</div>
+        <div class="lb-stat-lbl">Gelar Terbaik</div>
+      </div>
+      <div class="lb-stat-box">
+        <div class="lb-stat-val" id="stat-kaisar-count">0</div>
+        <div class="lb-stat-lbl">Kaisar 👑</div>
+      </div>
+      <div class="lb-stat-box">
+        <div class="lb-stat-val" id="stat-avg-score">0 / 15</div>
+        <div class="lb-stat-lbl">Rata-rata Skor</div>
+      </div>
+    </div>
+
+    <div class="lb-tabs">
+      <button class="lb-tab-btn active" id="tab-btn-top" onclick="switchLeaderboardTab('top')">🏆 Peringkat Tertinggi</button>
+      <button class="lb-tab-btn" id="tab-btn-recent" onclick="switchLeaderboardTab('recent')">📜 Riwayat Permainan</button>
+    </div>
+
+    <div class="leaderboard-scroll" id="leaderboard-container">
+      <!-- Generated by JS -->
+    </div>
+
+    <div class="lb-footer-actions">
+      <button class="btn-clear-history" onclick="clearLeaderboardHistory()">🗑️ Hapus Riwayat</button>
+      <button class="modal-close" onclick="closeModal('modal-leaderboard')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ AUDIENCE MODAL ══════════ -->
+<div class="modal-overlay" id="modal-audience">
+  <div class="modal-content">
+    <h3 class="modal-title">👥 Tanya Penonton</h3>
+    <div class="poll-bars" id="poll-bars"></div>
+    <button class="modal-close" onclick="closeModal('modal-audience')">Terima Kasih!</button>
+  </div>
+</div>
+
+<!-- ══════════ PHONE MODAL ══════════ -->
+<div class="modal-overlay" id="modal-phone">
+  <div class="modal-content">
+    <h3 class="modal-title">📞 Telepon Teman</h3>
+    <div class="phone-dialog" id="phone-dialog"></div>
+    <button class="modal-close" onclick="closeModal('modal-phone')">Terima Kasih!</button>
+  </div>
+</div>
+
+<!-- ══════════ CHECKPOINT CELEBRATION ══════════ -->
+<div class="checkpoint-overlay" id="checkpoint-overlay">
+  <div class="checkpoint-content" id="checkpoint-content">
+    <div class="checkpoint-stars" id="checkpoint-stars">⭐ ⭐ ⭐</div>
+    <div class="checkpoint-shield" id="checkpoint-shield">⚔️</div>
+    <h2 class="checkpoint-title" id="checkpoint-title">SELAMAT!</h2>
+    <p class="checkpoint-rank" id="checkpoint-rank"></p>
+    <p class="checkpoint-message" id="checkpoint-message"></p>
+    <div class="checkpoint-safe-badge" id="checkpoint-badge">🛡️ Titik Aman Tercapai</div>
+    <button class="checkpoint-continue" id="checkpoint-continue" onclick="closeCheckpoint()">LANJUTKAN ▸</button>
+  </div>
+</div>
+
+<!-- ══════════ LEVEL UP OVERLAY ══════════ -->
+<div class="levelup-overlay" id="levelup-overlay">
+  <div class="levelup-content">
+    <div class="levelup-icon" id="levelup-icon">⚔️</div>
+    <div class="levelup-text" id="levelup-text">Naik Level!</div>
+    <div class="levelup-rank" id="levelup-rank"></div>
+  </div>
+</div>
+
+<!-- Confetti -->
+<div class="confetti-container" id="confetti-container"></div>
+
+<script>
+/* ═══════════════════════════════════════════
+   QUESTION POOL — 120 SOAL
+   ═══════════════════════════════════════════ */
+const QUESTIONS = [
+  // ── BAGIAN 1: Konsep Dasar IPS ──
+  {q:"Konsep dasar IPS berfokus pada pemahaman berbagai aspek kehidupan manusia, kecuali...",a:["Sosial","Ekonomi","Politik dan budaya","Astronomi murni"],c:3},
+  {q:"Salah satu konsep dasar dalam pembelajaran IPS yang mengacu pada integrasi berbagai disiplin ilmu disebut...",a:["Interdisiplineritas","Multikulturalisme","Generalisasi","Kronologi"],c:0},
+  {q:"Pendekatan yang menekankan pentingnya memahami fenomena sosial dalam konteks sejarah, geografis, dan budaya yang relevan disebut...",a:["Pendekatan struktural","Pendekatan kontekstual","Pendekatan deduktif","Pendekatan afektif"],c:1},
+  {q:"Berikut ini adalah nilai-nilai sosial yang diajarkan dalam IPS, kecuali...",a:["Kerjasama","Toleransi","Keadilan","Individualisme"],c:3},
+  {q:"Ruang lingkup IPS mencakup berbagai disiplin ilmu berikut, kecuali...",a:["Sejarah","Geografi","Fisika","Ekonomi"],c:2},
+  {q:"Geografi adalah ilmu yang mempelajari tentang...",a:["Kejadian masa lampau","Bumi dan segala fenomena di permukaannya","Perilaku individu","Struktur masyarakat"],c:1},
+  {q:"Konsep geografi yang membahas posisi suatu tempat di permukaan bumi disebut konsep...",a:["Pola","Lokasi","Interaksi","Keterjangkauan"],c:1},
+  {q:"Konsep geografi tentang kemudahan atau kesulitan untuk mencapai suatu tempat disebut konsep...",a:["Keterjangkauan","Lokasi","Keterkaitan","Pola"],c:0},
+  {q:"Sejarah menggunakan pendekatan apa untuk mengkaji peristiwa-peristiwa masa lampau?",a:["Pendekatan keruangan","Pendekatan kronologi","Pendekatan struktural","Pendekatan fungsional"],c:1},
+  {q:'Dalam konsep dasar sosiologi, "tatanan atau susunan masyarakat" disebut...',a:["Proses sosial","Struktur sosial","Perubahan sosial","Interaksi sosial"],c:1},
+  // ── BAGIAN 2: ITM ──
+  {q:"Singkatan ITM dalam pembelajaran IPS merujuk pada...",a:["Ilmu, Teknik, Manusia","Ilmu, Teknologi, Masyarakat","Interaksi Teknologi Modern","Ilmu Terpadu Masyarakat"],c:1},
+  {q:"Salah satu contoh yang sering digunakan untuk mengaitkan konsep ilmu pengetahuan dan teknologi dalam pembelajaran IPS adalah...",a:["Menara Eiffel","Candi Borobudur","Menara Pisa","Piramida Giza"],c:1},
+  {q:"Ciri utama warga negara yang kompeten menurut materi ITM adalah kemampuannya untuk...",a:["Menghafal fakta sejarah","Membuat koneksi antar pengetahuan","Menguasai bahasa asing","Menghitung statistik"],c:1},
+  {q:"Contoh dampak keputusan pribadi warga negara terhadap masyarakat yang disebutkan dalam materi ITM adalah...",a:["Memilih makanan sehat","Membeli bahan bakar kendaraan yang menimbulkan polusi","Menabung di bank","Membaca buku"],c:1},
+  {q:"Salah satu manfaat ITM dalam bidang pendidikan adalah...",a:["Menghapus kurikulum lama","Merevolusi metode pendidikan seperti e-learning","Mengurangi jumlah siswa","Menghilangkan peran guru"],c:1},
+  {q:"Tantangan yang muncul akibat kemajuan teknologi menurut materi ITM adalah...",a:["Peningkatan literasi","Isu etika dan privasi","Penurunan biaya pendidikan","Peningkatan interaksi tatap muka"],c:1},
+  {q:"Dalam perbandingan konsep tradisional dan ITM, pandangan tradisional menganggap konsep sebagai...",a:["Komoditas","Proses","Hasil","Keterampilan"],c:2},
+  {q:"Menurut pendekatan ITM, proses ilmiah dipandang sebagai keterampilan yang...",a:["Hanya dimiliki ilmuwan","Dilakukan oleh siswa","Tidak dapat dipelajari","Bersifat abstrak"],c:1},
+  {q:"Dalam pendekatan ITM, peran guru dipandang sebagai...",a:["Penyampai informasi","Fasilitator","Penguji semata","Pengawas ujian"],c:1},
+  {q:"Menurut perbandingan sikap ITM dan tradisional, pada pendekatan ITM rasa ingin tahu siswa cenderung...",a:["Menurun","Tetap sama","Lebih tinggi","Tidak berpengaruh"],c:2},
+  // ── BAGIAN 3: IPS dan Ilmu-Ilmu Sosial ──
+  {q:'Istilah "IPS" pertama kali disepakati dalam forum...',a:["Seminar Nasional Civic Education 1972 di Tawangmangu","Kongres Bahasa Indonesia","Munas Pendidikan 1980","Konferensi Pendidikan Dunia"],c:0},
+  {q:"IPS sebagai mata pelajaran di persekolahan Indonesia pertama kali digunakan dalam kurikulum tahun...",a:["1968","1975","1984","1994"],c:1},
+  {q:'Istilah "ilmu-ilmu sosial (IIS)" merupakan terjemahan dari...',a:["Social studies","Social sciences","Humanities","Natural sciences"],c:1},
+  {q:"Semua disiplin ilmu dan humaniora pada akhirnya berakar pada satu bidang yang disebut...",a:["Sosiologi","Filsafat","Antropologi","Psikologi"],c:1},
+  {q:"Menurut materi, ada berapa disiplin ilmu sosial utama yang mendukung pengembangan program social studies?",a:["5","6","8","10"],c:2},
+  {q:"Ilmu yang mempelajari budaya manusia mulai dari zaman prasejarah hingga zaman modern disebut...",a:["Sosiologi","Antropologi","Psikologi","Ilmu Politik"],c:1},
+  {q:"Ahli yang mengumpulkan informasi tentang budaya manusia melalui kerja lapangan disebut ahli...",a:["Etnografi","Arkeologi","Primatologi","Antropologi fisik"],c:0},
+  {q:"Ilmu ekonomi yang menganalisis perilaku individu, rumah tangga, dan perusahaan disebut...",a:["Ekonomi makro","Ekonomi mikro","Ekonomi komparatif","Ekonomi normatif"],c:1},
+  {q:"Ahli yang mempelajari penyebaran penduduk pada suatu wilayah tertentu disebut ahli geografi...",a:["Fisik","Budaya","Regional","Sosial"],c:1},
+  {q:"Ilmuwan politik yang membatasi kajiannya pada perilaku politik manusia secara empiris disebut aliran...",a:["Tradisional","Perilaku (behavioral)","Humanistis","Normatif"],c:1},
+  // ── BAGIAN 4: Dimensi Pembelajaran IPS SD ──
+  {q:"Menurut Sapriya, program pendidikan IPS yang komprehensif mencakup berapa dimensi?",a:["2","3","4","5"],c:2},
+  {q:"Dimensi pengetahuan dalam IPS mencakup hal-hal berikut, kecuali...",a:["Faktual","Konseptual","Prosedural","Emosional"],c:3},
+  {q:"Pengetahuan yang meliputi elemen-elemen dasar berupa simbol yang membawa informasi penting disebut pengetahuan...",a:["Konseptual","Faktual","Prosedural","Metakognitif"],c:1},
+  {q:'"Berpikir tentang berpikir" menurut Livingstone (1997) adalah definisi dari...',a:["Pengetahuan konseptual","Pengetahuan prosedural","Metakognitif","Pengetahuan faktual"],c:2},
+  {q:"Kemampuan mengidentifikasi masalah, mengumpulkan dan mengolah data termasuk dalam keterampilan...",a:["Berkomunikasi","Meneliti","Partisipasi sosial","Berpikir"],c:1},
+  {q:"Kemampuan merumuskan sebab akibat dan memprediksi hasil kegiatan termasuk keterampilan...",a:["Meneliti","Berpikir","Berkomunikasi","Partisipasi sosial"],c:1},
+  {q:"Dimensi yang berkaitan dengan seperangkat keyakinan atau prinsip perilaku yang telah mempribadi dalam diri seseorang disebut dimensi...",a:["Pengetahuan","Keterampilan","Nilai dan Sikap","Tindakan"],c:2},
+  {q:"Dimensi tindakan sosial dalam pembelajaran IPS bertujuan agar siswa menjadi...",a:["Pasif menerima informasi","Peserta didik aktif","Penghafal fakta","Penonton semata"],c:1},
+  {q:"Struktur IPS menurut materi terdiri atas fakta, konsep, generalisasi, dan...",a:["Hipotesis","Teori","Data","Observasi"],c:1},
+  {q:"Menurut Jacob Bronowski, ilmu adalah aktivitas menyusun fakta-fakta yang diketahui dalam kelompok-kelompok di bawah...",a:["Data statistik","Konsep-konsep umum","Teori tunggal","Metode ilmiah semata"],c:1},
+  // ── BAGIAN 5: Media Pembelajaran ──
+  {q:'Kata "media" berasal dari bahasa Latin "medium" yang berarti...',a:["Alat","Perantara","Sumber","Sarana"],c:1},
+  {q:"Media berbasis suara seperti radio, kaset, dan podcast termasuk jenis media...",a:["Visual","Auditif","Audiovisual","Digital"],c:1},
+  {q:"Kombinasi suara dan gambar seperti film dan video termasuk jenis media...",a:["Auditif","Visual","Audiovisual","Cetak"],c:2},
+  {q:"Media seperti TV dan radio yang memiliki jangkauan sangat luas termasuk klasifikasi media...",a:["Media terbatas","Media luas","Media digital","Media cetak"],c:1},
+  {q:"Berikut yang bukan merupakan kriteria pemilihan media pembelajaran adalah...",a:["Sesuai tujuan pembelajaran","Guru mampu mengoperasikan media","Harga media termahal","Sesuai tingkat perkembangan siswa"],c:2},
+  {q:"Media yang membantu siswa memahami lokasi dan wilayah geografis dalam IPS SD adalah...",a:["Globe","Peta","Video","Gambar"],c:1},
+  {q:"Media yang membantu memahami bentuk bumi dan rotasinya adalah...",a:["Peta","Globe","Poster","Buku teks"],c:1},
+  {q:"Berikut ini termasuk sumber belajar offline, kecuali...",a:["Buku teks pelajaran","Surat kabar","Website edukatif","Atlas cetak"],c:2},
+  {q:"Manfaat penggunaan media pembelajaran yang tepat dalam IPS SD, kecuali...",a:["Meningkatkan pemahaman konsep","Meningkatkan motivasi belajar","Menurunkan hasil belajar siswa","Meningkatkan efektivitas pembelajaran"],c:2},
+  {q:"Menurut materi, media pembelajaran berperan penting sebagai sarana...",a:["Hiburan siswa","Penyampaian informasi dari guru ke siswa","Pengganti guru sepenuhnya","Pengawas ujian semata"],c:1},
+  // ── BAGIAN 6: Pendidikan IPS SD ──
+  {q:"Ruang lingkup IPS di SD mencakup materi berikut, kecuali...",a:["Geografi lokal dan global","Sejarah lokal dan nasional","Kalkulus lanjutan","Kebudayaan dan tradisi"],c:2},
+  {q:"Salah satu tujuan IPS dalam kurikulum SD adalah membangun pemahaman tentang...",a:["Rumus matematika","Lingkungan sosial","Reaksi kimia","Struktur atom"],c:1},
+  {q:'IPS sebagai "reflektif inquiry" mendorong siswa untuk...',a:["Menghafal fakta tanpa refleksi","Mengajukan pertanyaan dan mencari jawaban melalui penyelidikan","Menerima informasi secara pasif","Menghindari analisis kritis"],c:1},
+  {q:"Tujuan kognitif dalam IPS berkaitan dengan...",a:["Sikap dan nilai siswa","Keterampilan fisik siswa","Pemahaman siswa tentang aspek sosial, budaya, ekonomi, politik","Kemampuan menggambar"],c:2},
+  {q:"Tujuan afektif dalam IPS berkaitan dengan...",a:["Pemahaman konsep geografi","Sikap, nilai, dan perasaan siswa","Keterampilan menggunakan peta","Kemampuan menghitung"],c:1},
+  {q:"Contoh tujuan psikomotor dalam IPS adalah...",a:["Memahami konsep ekonomi","Menggunakan peta dan atlas dengan keterampilan","Menghargai keragaman budaya","Menganalisis kebijakan politik"],c:1},
+  {q:"Strategi pembelajaran IPS di mana siswa diberi tugas proyek yang melibatkan penyelidikan dan eksplorasi disebut...",a:["Problem-Based Learning","Project-Based Learning","Diskusi kelompok","Simulasi"],c:1},
+  {q:"Penilaian yang dilakukan secara berkala selama proses pembelajaran untuk memberikan umpan balik disebut penilaian...",a:["Sumatif","Formatif","Portofolio","Observasi"],c:1},
+  {q:"Materi IPS kelas rendah biasanya berfokus pada...",a:["Ekonomi makro dan mikro","Identitas diri dan keluarga","Sistem pemerintahan global","Globalisasi ekonomi"],c:1},
+  {q:"Materi IPS kelas tinggi mencakup topik lanjutan seperti...",a:["Pengenalan arah mata angin sederhana","Sistem pemerintahan dan politik","Mengenal nama anggota keluarga","Pengenalan warna dan bentuk"],c:1},
+  // ── BAGIAN 7: Konsep Lanjutan IPS SD & Karakteristik Pembelajaran ──
+  {q:"Konsep IPS yang menekankan bahwa setiap peristiwa sejarah dan fenomena sosial terjadi pada tempat dan periode tertentu adalah konsep...",a:["Ruang dan Waktu","Sebab dan Akibat semata","Struktur dan Fungsi murni","Sistem Angka"],c:0},
+  {q:"Karakteristik utama pembelajaran IPS di SD yang membedakannya dengan ilmu sosial di perguruan tinggi adalah...",a:["Kajiannya bersifat terpadu (integrated) dan disederhanakan","Hanya mengkaji aspek sejarah masa lalu","Tidak memiliki nilai moral dan sosial","Bersifat teoritis murni untuk penelitian"],c:0},
+  {q:"Sikap menghargai dan menerima keberagaman suku, agama, ras, dan antar-golongan dalam masyarakat Indonesia disebut...",a:["Etnosentrisme","Multikulturalisme","Primordialisme","Individualisme"],c:1},
+  {q:"Aktivitas manusia membuat sengkedan/terasering pada lahan miring di perbukitan merupakan contoh konsep...",a:["Adaptasi manusia terhadap lingkungan alam","Eksploitasi alam tanpa batas","Perusakan ekosistem murni","Isolasi geografis"],c:0},
+  {q:"Kegiatan menghasilkan barang atau jasa untuk memenuhi kebutuhan manusia dalam konsep dasar ekonomi disebut kegiatan...",a:["Konsumsi","Produksi","Distribusi","Spekulasi"],c:1},
+  {q:"Aturan tidak tertulis yang disepakati bersama oleh anggota masyarakat untuk menjaga keharmonisan hidup disebut...",a:["Undang-Undang","Norma sosial","Dekrit","Instruksi formal"],c:1},
+  {q:"Kemampuan siswa berdiskusi secara santun, menghargai perbedaan pendapat, dan bekerja sama dalam kelompok mencerminkan dimensi...",a:["Keterampilan sosial dan partisipasi","Keterampilan menghafal angka","Kecakapan fisik murni","Penguasaan laboratorium"],c:0},
+  {q:"Rasa cinta tanah air dan kesediaan berbakti demi keutuhan serta kemajuan bangsa Indonesia disebut sikap...",a:["Chauvinisme sempit","Patriotisme dan Nasionalisme","Liberalisme","Eksklusivisme"],c:1},
+  {q:"Nilai-nilai luhur yang diwariskan turun-temurun dalam kehidupan masyarakat untuk mengelola lingkungan dan sosial secara bijak disebut...",a:["Kearifan lokal (Local wisdom)","Konsumerisme","Westernisasi","Individualisme"],c:0},
+  {q:"Tujuan utama pembelajaran Konsep Dasar IPS di SD adalah untuk membentuk peserta didik menjadi...",a:["Warga negara yang cerdas, berkarakter luhur, dan bertanggung jawab","Ilmuwan teori sosial murni","Penghafal data statistik semata","Pengamat politik formal"],c:0},
+  // ── BAGIAN 8: Sumber Belajar ──
+  {q:"Sumber belajar yang secara khusus dirancang untuk keperluan pembelajaran, seperti buku pelajaran dan modul, disebut...",a:["Learning resources by utilization","Learning resources by design","Learning resources informal","Sumber belajar insidental"],c:1},
+  {q:"Sumber belajar yang tidak didesain khusus namun dapat dimanfaatkan untuk pembelajaran, seperti museum dan kebun binatang, disebut...",a:["Learning resources by design","Learning resources by utilization","Sumber belajar formal","Sumber belajar wajib"],c:1},
+  {q:"Menurut AECT, sumber belajar yang berupa pesan formal dari lembaga resmi atau guru disebut jenis sumber belajar...",a:["People","Messages","Materials","Setting"],c:1},
+  {q:"Sumber belajar berupa benda fisik/perangkat keras seperti proyektor dan OHP termasuk jenis...",a:["Materials","Device (Alat)","Technique","Setting"],c:1},
+  {q:"Lingkungan sekolah dan luar sekolah yang memengaruhi pembelajaran, seperti ruang kelas dan perpustakaan, termasuk jenis sumber belajar...",a:["Setting (Latar)","People","Messages","Materials"],c:0},
+  {q:"Salah satu manfaat sumber belajar adalah dapat menawarkan pengalaman yang tidak mungkin dikunjungi langsung, contohnya...",a:["Buku teks biasa","Candi Borobudur dan Gunung Berapi","Papan tulis","Meja belajar"],c:1},
+  {q:"Kriteria pemilihan sumber belajar yang menekankan pentingnya biaya efisien namun kualitas tetap baik disebut aspek...",a:["Ekonomis","Kepraktisan","Fleksibilitas","Kemudahan didapat"],c:0},
+  {q:"Komponen sumber belajar IPS yang berkaitan dengan tujuan instruksional tertentu disebut komponen...",a:["Bentuk fisik","Tujuan, misi, atau fungsi sumber belajar","Tingkat kesulitan","Pesan yang dibawa"],c:1},
+  {q:"Menurut Muhammad Ali (2007), AECT membedakan sumber belajar menjadi berapa jenis?",a:["4","5","6","7"],c:2},
+  {q:"Sumber belajar yang berupa cara/prosedur yang digunakan dalam memberikan pembelajaran, seperti ceramah dan simulasi, disebut...",a:["Teknik","Alat","Bahan","Latar"],c:0},
+  // ── BAGIAN 9: Strategi Pembelajaran ──
+  {q:"Menurut Syaiful Bahri Djamarah & Aswan Zain (2010), strategi dalam kegiatan belajar mengajar diartikan sebagai...",a:["Kumpulan soal ujian","Pola-pola umum kegiatan guru dan anak didik","Daftar hadir siswa","Media pembelajaran semata"],c:1},
+  {q:"Menurut Sanjaya Wina, salah satu prinsip penggunaan strategi pembelajaran adalah...",a:["Berorientasi pada tujuan","Mengutamakan hafalan","Mengabaikan aktivitas siswa","Berpusat pada nilai ujian saja"],c:0},
+  {q:"Pendekatan pembelajaran yang berpusat pada siswa disebut...",a:["Teacher centered approach","Student centered approach","Content centered approach","Exam centered approach"],c:1},
+  {q:"Metode pembelajaran yang menghadapkan siswa pada suatu masalah disebut metode...",a:["Ceramah","Demonstrasi","Diskusi","Simulasi"],c:2},
+  {q:"Strategi pembelajaran yang menekankan penyampaian materi secara verbal dari guru ke siswa disebut...",a:["SPI (Inkuiri)","SPE (Ekspositori)","SPBM","SPK"],c:1},
+  {q:"Strategi yang menekankan proses berpikir kritis dan analitis untuk mencari dan menemukan sendiri jawaban disebut...",a:["SPE","SPI (Inkuiri)","CTL","SPA"],c:1},
+  {q:"Strategi pembelajaran yang menekankan pada proses penyelesaian masalah secara ilmiah disebut...",a:["SPBM (Berbasis Masalah)","SPPKB","SPK","SPA"],c:0},
+  {q:"Strategi Pembelajaran Kooperatif (SPK) menggunakan sistem kelompok kecil dengan jumlah anggota...",a:["2-3 orang","4-6 orang","7-10 orang","lebih dari 10 orang"],c:1},
+  {q:"Strategi pembelajaran yang mengaitkan materi dengan situasi dunia nyata siswa disebut...",a:["SPBM","CTL (Kontekstual)","SPPKB","SPI"],c:1},
+  {q:"Strategi Pembelajaran Afektif (SPA) berhubungan dengan hal yang sulit diukur karena menyangkut...",a:["Data statistik","Kesadaran seseorang","Nilai ujian","Struktur kurikulum"],c:1},
+  // ── BAGIAN 10: Model Pembelajaran ──
+  {q:"Menurut Hanafiah dan Suhana (2009), model pembelajaran berkaitan erat dengan gaya belajar peserta didik dan gaya mengajar guru yang dikenal dengan istilah...",a:["Learning outcome","Style of learning and teaching","Teaching strategy","Curriculum design"],c:1},
+  {q:"Unsur model pembelajaran yang merupakan langkah-langkah operasional pembelajaran disebut...",a:["The social system","Sintaks (syntax)","Support system","Principles of reaction"],c:1},
+  {q:"Unsur model pembelajaran yang menunjukkan sarana, bahan, dan alat pendukung disebut...",a:["Sintaks","Support system","Social system","Principles of reaction"],c:1},
+  {q:"Menurut Arends, Problem Based Learning (PBL) merupakan pendekatan di mana siswa dihadapkan pada...",a:["Soal ujian rutin","Masalah autentik (nyata)","Permainan sederhana","Ceramah panjang"],c:1},
+  {q:"Tujuan utama PBL adalah pengembangan kemampuan...",a:["Menghafal informasi","Berpikir kritis dan pemecahan masalah","Menggambar peta","Menyanyi lagu daerah"],c:1},
+  {q:"Langkah pertama dalam model PBL adalah...",a:["Mengembangkan dan menyajikan hasil karya","Orientasi siswa pada masalah","Menganalisis dan mengevaluasi proses","Membimbing penyelidikan"],c:1},
+  {q:"Menurut Sutirman (2013), pembelajaran berbasis proyek (PjBL) sangat cocok diterapkan pada...",a:["Pendidikan kejuruan dan vokasi","Pendidikan usia dini semata","Pendidikan non-formal","Pendidikan luar negeri"],c:0},
+  {q:"Discovery Learning dikembangkan oleh...",a:["Arends","Jerome Bruner","Glazer","Trianto"],c:1},
+  {q:"Langkah terakhir dalam model Discovery Learning adalah...",a:["Stimulation","Data collection","Generalization","Verification"],c:2},
+  {q:"Tujuan utama model pembelajaran Inkuiri menurut Arikunto (2021) adalah membuat siswa menjalani proses tentang...",a:["Bagaimana pengetahuan diciptakan","Bagaimana menghafal fakta","Bagaimana menilai ujian","Bagaimana menulis laporan"],c:0},
+  // ── BAGIAN 11: Dimensi Pembelajaran IPS ──
+  {q:"Menurut Sapriya (2009: 48-56), program pendidikan IPS komprehensif mencakup empat dimensi meliputi pengetahuan, keterampilan, nilai dan sikap, serta...",a:["Evaluasi","Tindakan","Media","Kurikulum"],c:1},
+  {q:"Secara konseptual, dimensi pengetahuan mencakup 3 hal, yaitu fakta, konsep, dan...",a:["Generalisasi","Sikap","Nilai","Keterampilan"],c:0},
+  {q:"Data spesifik tentang objek, orang, dan peristiwa disebut...",a:["Konsep","Fakta","Generalisasi","Teori"],c:1},
+  {q:"Kata-kata atau frase yang mengelompokkan dan memberi arti terhadap kelompok fakta yang berkaitan disebut...",a:["Fakta","Konsep","Generalisasi","Nilai"],c:1},
+  {q:"Pernyataan dari dua atau lebih konsep yang saling terkait disebut...",a:["Fakta","Konsep","Generalisasi","Sikap"],c:2},
+  {q:"Menurut Kustiani (2016), keterampilan dalam pendidikan IPS terwujud dalam bentuk kecakapan...",a:["Menghafal materi","Mengolah dan menerapkan informasi","Menggambar peta saja","Bermain peran"],c:1},
+  {q:"Nilai yang merupakan hasil belajar dan telah dipegang oleh seseorang, bukan sekadar informasi yang disampaikan, disebut nilai...",a:["Prosedural","Substantif","Sosial","Instrumental"],c:1},
+  {q:"Nilai yang perlu dilatih seperti toleransi, kejujuran, dan menghormati kebenaran disebut nilai...",a:["Substantif","Prosedural","Formal","Material"],c:1},
+  {q:"Dimensi tindakan dalam pendidikan IPS bertujuan agar siswa mampu melakukan tindakan nyata seperti...",a:["Menghafal fakta","Negosiasi, kerjasama, dan partisipasi","Menonton video","Mengisi lembar kerja tanpa aksi"],c:1},
+  {q:"Keterampilan berkomunikasi dalam IPS penting khususnya dalam pendekatan...",a:["Ekspositori","Inkuiri sosial","Ceramah","Ujian tertulis"],c:1},
+  // ── BAGIAN 12: Strategi Lengkap ──
+  {q:"Menurut Gerlach dan Ely (1980), strategi pembelajaran mencakup cara menyampaikan materi, memilih sumber belajar, dan...",a:["Menentukan peran siswa","Menentukan gaji guru","Menentukan jumlah kelas","Menentukan warna seragam"],c:0},
+  {q:"Strategi Pembelajaran Langsung (Direct Instruction) bertujuan untuk...",a:["Mengenalkan materi dan membangkitkan minat siswa","Menghukum siswa yang salah","Mengurangi peran guru","Menghapus evaluasi"],c:0},
+  {q:"Menurut Silberman, strategi pembelajaran langsung efektif karena...",a:["Melibatkan siswa secara aktif","Hanya guru yang aktif","Tidak memerlukan evaluasi","Mengabaikan kerja sama kelompok"],c:0},
+  {q:"Pembelajaran kooperatif menekankan kerja sama dalam kelompok kecil yang terdiri dari...",a:["1-2 siswa","3-5 siswa","10-15 siswa","Seluruh kelas"],c:1},
+  {q:"Menurut Newmann (1975), pembelajaran aksi sosial melibatkan penelitian, partisipasi kegiatan sukarela, dan...",a:["Ujian tertulis semata","Dukungan aktif siswa yang berpengaruh pada kebijakan publik","Menghafal teori","Menonton video edukasi"],c:1},
+  {q:"Pendekatan deduktif dalam strategi kemampuan berpikir dimulai dengan...",a:["Mengumpulkan fakta terlebih dahulu","Pengenalan konsep terlebih dahulu","Observasi lapangan","Diskusi kelompok besar"],c:1},
+  {q:"Pendekatan induktif dalam strategi kemampuan berpikir digunakan untuk...",a:["Mempelajari fenomena sosial dahulu baru membentuk konsep","Menghafal konsep tanpa data","Mengulang materi berkali-kali","Menonton video tanpa diskusi"],c:0},
+  {q:"Kumpulan hasil kerja siswa yang dipilih berdasarkan kriteria tertentu untuk menilai perkembangan siswa disebut strategi...",a:["Inkuiri","Portofolio","Problem solving","Mengulang"],c:1},
+  {q:"Bentuk strategi organisasi yang memvisualisasikan hubungan antar konsep disebut...",a:["Outlining","Mapping (pemetaan konsep)","Mnemonics","Sosio drama"],c:1},
+  {q:"Strategi pembelajaran nilai di mana siswa berperan sebagai orang lain untuk memahami perspektif orang lain disebut...",a:["Sosio drama","Bermain peran","VCT Analisis Nilai","Peta dan Globe"],c:1}
+];
+
+/* ═══════════════════════════════════════════
+   LEVEL DATA
+   ═══════════════════════════════════════════ */
+const LEVELS = [
+  { name: "Rakyat Jelata", icon: "🧑‍🌾", safe: false },
+  { name: "Petani",        icon: "🌾", safe: false },
+  { name: "Pedagang",      icon: "🏪", safe: false },
+  { name: "Pengrajin",     icon: "🔨", safe: false },
+  { name: "Ksatria",       icon: "⚔️", safe: true  },
+  { name: "Tuan Tanah",    icon: "🏘️", safe: false },
+  { name: "Bangsawan",     icon: "🎩", safe: false },
+  { name: "Baron",         icon: "🏰", safe: false },
+  { name: "Viscount",      icon: "🗡️", safe: false },
+  { name: "Adipati",       icon: "👑", safe: true  },
+  { name: "Marquis",       icon: "🦁", safe: false },
+  { name: "Pangeran",      icon: "🤴", safe: false },
+  { name: "Putra Mahkota", icon: "💎", safe: false },
+  { name: "Raja",          icon: "🫅", safe: false },
+  { name: "KAISAR",        icon: "👑", safe: false }
+];
+
+const FRIENDS = [
+  { name: "Prof. Sapriya", avatar: "🎓" },
+  { name: "Bu Guru Ani", avatar: "👩‍🏫" },
+  { name: "Kak Budi", avatar: "📚" },
+  { name: "Dr. Wati", avatar: "🧑‍🔬" }
+];
+
+/* ═══════════════════════════════════════════
+   GAME STATE & STORAGE
+   ═══════════════════════════════════════════ */
+const STORAGE_KEY = 'raja_ips_history_v1';
+
+let state = {
+  playerName: "Pejuang IPS",
+  currentLevel: 0,
+  questions: [],
+  lifelines: { fiftyFifty: true, audience: true, phone: true },
+  answered: 0,
+  isAnswering: false,
+  eliminated: []
+};
+
+function handleStartGame() {
+  const input = document.getElementById('player-name');
+  const name = (input && input.value.trim()) ? input.value.trim() : 'Pejuang IPS';
+  state.playerName = name;
+  try { localStorage.setItem('raja_ips_last_player', name); } catch(e) {}
+  const badge = document.getElementById('player-badge-text');
+  if (badge) badge.textContent = name;
+  startGame();
+}
+
+function getHistory() {
+  try {
+    const data = localStorage.getItem(STORAGE_KEY);
+    const list = data ? JSON.parse(data) : [];
+    let modified = false;
+    list.forEach(item => {
+      if (!item.title || item.title === 'Belum ada gelar' || item.title === '-') {
+        item.title = 'Rakyat Jelata';
+        if (!item.level || item.level === 0) item.level = 1;
+        modified = true;
+      }
+    });
+    if (modified) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch(e) {}
+    }
+    return list;
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveGameRecord(playerName, rankTitle, levelNum, score, status) {
+  try {
+    const list = getHistory();
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    
+    const record = {
+      id: Date.now(),
+      name: playerName || 'Pejuang IPS',
+      title: rankTitle || 'Rakyat Jelata',
+      level: Math.max(1, levelNum || 1),
+      score: score || 0,
+      status: status, // 'win', 'safe', 'fail', 'walk'
+      date: dateStr
+    };
+    
+    list.unshift(record);
+    if (list.length > 50) list.pop();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+let currentLeaderboardTab = 'top';
+
+function switchLeaderboardTab(tab) {
+  currentLeaderboardTab = tab;
+  document.getElementById('tab-btn-top').classList.toggle('active', tab === 'top');
+  document.getElementById('tab-btn-recent').classList.toggle('active', tab === 'recent');
+  renderLeaderboardTable();
+}
+
+function getRankIcon(title, levelNum) {
+  if (!title) return '🧑‍🌾';
+  const t = title.trim();
+  if (t.toUpperCase() === 'KAISAR') return '👑';
+  const found = LEVELS.find(l => l.name.toLowerCase() === t.toLowerCase());
+  if (found) return found.icon;
+  if (levelNum && levelNum >= 1 && levelNum <= LEVELS.length) {
+    return LEVELS[levelNum - 1].icon;
+  }
+  return '🧑‍🌾';
+}
+
+function openLeaderboard(defaultTab = 'top') {
+  currentLeaderboardTab = defaultTab;
+  document.getElementById('tab-btn-top').classList.toggle('active', defaultTab === 'top');
+  document.getElementById('tab-btn-recent').classList.toggle('active', defaultTab === 'recent');
+  
+  const history = getHistory();
+  document.getElementById('stat-total-games').textContent = history.length;
+  
+  if (history.length > 0) {
+    const kaisarWins = history.filter(h => h.status === 'win' || h.score === 15).length;
+    document.getElementById('stat-kaisar-count').textContent = kaisarWins;
+    
+    const totalScore = history.reduce((sum, h) => sum + (h.score || 0), 0);
+    const avgScore = (totalScore / history.length).toFixed(1);
+    document.getElementById('stat-avg-score').textContent = `${avgScore} / 15`;
+    
+    const maxScoreRecord = history.reduce((max, h) => (h.score > (max.score || 0) ? h : max), history[0]);
+    const bestIcon = getRankIcon(maxScoreRecord.title, maxScoreRecord.level);
+    document.getElementById('stat-best-title').textContent = `${bestIcon} ${maxScoreRecord.title || 'Rakyat Jelata'}`;
+  } else {
+    document.getElementById('stat-kaisar-count').textContent = '0';
+    document.getElementById('stat-avg-score').textContent = '0 / 15';
+    document.getElementById('stat-best-title').textContent = '-';
+  }
+  
+  renderLeaderboardTable();
+  document.getElementById('modal-leaderboard').classList.add('active');
+}
+
+function renderLeaderboardTable() {
+  const container = document.getElementById('leaderboard-container');
+  const history = getHistory();
+  
+  if (!history || history.length === 0) {
+    container.innerHTML = `
+      <div class="lb-empty">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">📜</div>
+        <strong>Belum ada riwayat petualangan</strong><br>
+        <span style="font-size:0.75rem;opacity:0.7;">Jadilah penantang pertama yang merebut mahkota Kaisar!</span>
+      </div>
+    `;
+    return;
+  }
+  
+  let displayList = [...history];
+  if (currentLeaderboardTab === 'top') {
+    displayList.sort((a, b) => (b.score - a.score) || (b.id - a.id));
+  }
+  
+  let html = `
+    <table class="lb-table">
+      <thead>
+        <tr>
+          <th style="width:40px;text-align:center;">#</th>
+          <th>Nama Penantang</th>
+          <th>Gelar Diraih</th>
+          <th style="text-align:center;">Skor</th>
+          <th>Status</th>
+          <th style="text-align:right;">Waktu</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  
+  displayList.forEach((item, index) => {
+    let rankBadge = `<span class="lb-rank-badge">${index + 1}</span>`;
+    if (currentLeaderboardTab === 'top') {
+      if (index === 0) rankBadge = `<span class="lb-rank-badge lb-rank-1">🥇</span>`;
+      else if (index === 1) rankBadge = `<span class="lb-rank-badge lb-rank-2">🥈</span>`;
+      else if (index === 2) rankBadge = `<span class="lb-rank-badge lb-rank-3">🥉</span>`;
+    }
+    
+    let statusBadge = '';
+    if (item.status === 'win') {
+      statusBadge = '<span class="lb-status-tag lb-status-win">👑 Kaisar</span>';
+    } else if (item.status === 'safe') {
+      statusBadge = '<span class="lb-status-tag lb-status-safe">🛡️ Titik Aman</span>';
+    } else if (item.status === 'walk') {
+      statusBadge = '<span class="lb-status-tag lb-status-walk">🏳️ Mundur</span>';
+    } else {
+      statusBadge = '<span class="lb-status-tag lb-status-fail">❌ Gugur</span>';
+    }
+
+    const titleIcon = getRankIcon(item.title, item.level);
+    
+    html += `
+      <tr>
+        <td style="text-align:center;">${rankBadge}</td>
+        <td><strong style="color:var(--gold-pale);">${escapeHtml(item.name)}</strong></td>
+        <td><span style="color:var(--cyan);font-weight:600;">${titleIcon} ${item.title}</span></td>
+        <td style="text-align:center;font-weight:700;color:var(--gold);">${item.score}/15</td>
+        <td>${statusBadge}</td>
+        <td style="text-align:right;font-size:0.68rem;opacity:0.6;">${item.date}</td>
+      </tr>
+    `;
+  });
+  
+  html += `</tbody></table>`;
+  container.innerHTML = html;
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/[&<>"']/g, function(m) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+  });
+}
+
+function clearLeaderboardHistory() {
+  if (confirm('Apakah Anda yakin ingin menghapus semua riwayat peringkat?')) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+    openLeaderboard(currentLeaderboardTab);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   MILLIONAIRE BGM AUDIO PLAYER (Local MP3 Track)
+   ═══════════════════════════════════════════ */
+let bgmEnabled = true;
+
+function getBgmAudio() {
+  return document.getElementById('bgm-audio');
+}
+
+function playBgm() {
+  if (!bgmEnabled || soundMuted) return;
+  const audio = getBgmAudio();
+  if (audio) {
+    audio.volume = 0.40;
+    const p = audio.play();
+    if (p !== undefined) {
+      p.catch(() => {
+        // Fallback to synthesized ambient if needed
+        startMillionaireSynthBgm();
+      });
+    }
+  } else {
+    startMillionaireSynthBgm();
+  }
+}
+
+function pauseBgm() {
+  const audio = getBgmAudio();
+  if (audio) {
+    try {
+      audio.pause();
+      audio.currentTime = 0;
+    } catch(e) {}
+  }
+  stopMillionaireSynthBgm();
+}
+
+function duckBgm(lower = true) {
+  const audio = getBgmAudio();
+  if (audio) {
+    audio.volume = lower ? 0.08 : (soundMuted ? 0 : 0.40);
+  }
+  duckMillionaireSynthBgm(lower);
+}
+
+function toggleBgm() {
+  bgmEnabled = !bgmEnabled;
+  const btn = document.getElementById('btn-bgm-toggle');
+  if (btn) {
+    if (bgmEnabled) {
+      btn.textContent = '🎵 Musik: ON';
+      btn.classList.remove('off');
+      playBgm();
+    } else {
+      btn.textContent = '🎵 Musik: OFF';
+      btn.classList.add('off');
+      pauseBgm();
+    }
+  }
+}
+
+/* ── Fallback Native Synthesizer if MP3 not loaded ── */
+let bgmNodes = null;
+let bgmGainNode = null;
+
+function startMillionaireSynthBgm() {
+  if (bgmNodes || soundMuted || !bgmEnabled) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  if (ctx.state === 'suspended') ctx.resume();
+
+  try {
+    const masterBgmGain = ctx.createGain();
+    masterBgmGain.gain.setValueAtTime(0.01, ctx.currentTime);
+    masterBgmGain.gain.exponentialRampToValueAtTime(0.24, ctx.currentTime + 1.2);
+    masterBgmGain.connect(ctx.destination);
+    bgmGainNode = masterBgmGain;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(650, ctx.currentTime);
+    filter.Q.setValueAtTime(3.2, ctx.currentTime);
+    filter.connect(masterBgmGain);
+
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(0.22, ctx.currentTime);
+    lfoGain.gain.setValueAtTime(220, ctx.currentTime);
+    lfo.connect(filter.frequency);
+    lfo.start();
+
+    const notes = [
+      { freq: 36.71, type: 'sine', vol: 0.35 },
+      { freq: 73.42, type: 'triangle', vol: 0.22 },
+      { freq: 110.0, type: 'sine', vol: 0.14 },
+      { freq: 146.83, type: 'sawtooth', vol: 0.06 },
+      { freq: 174.61, type: 'triangle', vol: 0.1 },
+      { freq: 220.0, type: 'sine', vol: 0.08 },
+      { freq: 329.63, type: 'sine', vol: 0.05 }
+    ];
+
+    const oscList = [];
+    notes.forEach(n => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = n.type;
+      osc.frequency.setValueAtTime(n.freq, ctx.currentTime);
+      g.gain.setValueAtTime(n.vol, ctx.currentTime);
+      osc.connect(g);
+      g.connect(filter);
+      osc.start();
+      oscList.push(osc);
+    });
+
+    const shimmerOsc = ctx.createOscillator();
+    const shimmerGain = ctx.createGain();
+    shimmerOsc.type = 'sine';
+    shimmerOsc.frequency.setValueAtTime(1174.66, ctx.currentTime);
+    shimmerGain.gain.setValueAtTime(0.012, ctx.currentTime);
+    shimmerOsc.connect(shimmerGain);
+    shimmerGain.connect(masterBgmGain);
+    shimmerOsc.start();
+    oscList.push(shimmerOsc);
+
+    bgmNodes = {
+      masterGain: masterBgmGain,
+      filter: filter,
+      lfo: lfo,
+      oscList: oscList
+    };
+  } catch(e) {}
+}
+
+function stopMillionaireSynthBgm() {
+  if (!bgmNodes) return;
+  try {
+    const ctx = getAudioCtx();
+    if (ctx && bgmGainNode) {
+      bgmGainNode.gain.cancelScheduledValues(ctx.currentTime);
+      bgmGainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+    }
+    setTimeout(() => {
+      if (bgmNodes) {
+        bgmNodes.oscList.forEach(o => {
+          try { o.stop(); o.disconnect(); } catch(e) {}
+        });
+        try { bgmNodes.lfo.stop(); } catch(e) {}
+        bgmNodes = null;
+        bgmGainNode = null;
+      }
+    }, 450);
+  } catch(e) {
+    bgmNodes = null;
+    bgmGainNode = null;
+  }
+}
+
+function duckMillionaireSynthBgm(lower = true) {
+  if (!bgmGainNode) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  try {
+    const targetVol = lower ? 0.04 : (soundMuted ? 0.001 : 0.24);
+    bgmGainNode.gain.cancelScheduledValues(ctx.currentTime);
+    bgmGainNode.gain.exponentialRampToValueAtTime(Math.max(0.001, targetVol), ctx.currentTime + 0.25);
+  } catch(e) {}
+}
+
+/* ═══════════════════════════════════════════
+   AUDIO SYNTHESIS & SFX
+   ═══════════════════════════════════════════ */
+let soundMuted = false;
+function toggleSound() {
+  soundMuted = !soundMuted;
+  const btn = document.getElementById('btn-sound-toggle');
+  const audio = getBgmAudio();
+  if (btn) {
+    btn.textContent = soundMuted ? '🔇' : '🔊';
+    btn.title = soundMuted ? 'Suara Dinonaktifkan (Klik untuk bunyikan)' : 'Suara Aktif (Klik untuk bisukan)';
+  }
+  if (soundMuted) {
+    if (audio) audio.muted = true;
+    pauseBgm();
+  } else {
+    if (audio) audio.muted = false;
+    if (bgmEnabled && state.isAnswering) playBgm();
+  }
+}
+
+let audioCtx;
+function getAudioCtx() {
+  if (!audioCtx) {
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch(e) {}
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+function playTone(freq, dur, type='sine', vol=0.1) {
+  if (soundMuted) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq; g.gain.value = vol;
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(ctx.currentTime); o.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
+function playDualTone(freq1, freq2, dur, vol=0.08) {
+  if (soundMuted) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    o1.type = 'sine'; o1.frequency.value = freq1;
+    o2.type = 'sine'; o2.frequency.value = freq2;
+    g.gain.value = vol;
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    o1.connect(g); o2.connect(g); g.connect(ctx.destination);
+    o1.start(ctx.currentTime); o2.start(ctx.currentTime);
+    o1.stop(ctx.currentTime + dur); o2.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
+
+function sfxPhoneRing() {
+  // Realistic Telephone Ring-Ring ... Ring-Ring
+  function ringBurst(delay) {
+    setTimeout(() => {
+      playDualTone(440, 480, 0.35, 0.09);
+      setTimeout(() => playDualTone(440, 480, 0.35, 0.09), 420);
+    }, delay);
+  }
+  ringBurst(0);
+  ringBurst(1200);
+}
+
+/* ── Suspenseful Tension Ticking (Heartbeat & Clock) ── */
+function sfxTick(isUrgent = false) {
+  if (soundMuted) return;
+  if (isUrgent) {
+    // Sharp high-pitch tension pulse for the final 15 seconds
+    playTone(920, 0.045, 'triangle', 0.08);
+    setTimeout(() => playTone(640, 0.035, 'sine', 0.06), 30);
+  } else {
+    // Rhythmic TV-game show suspense heartbeat tick for normal countdown
+    playTone(280, 0.05, 'sine', 0.07);
+    setTimeout(() => playTone(180, 0.06, 'triangle', 0.05), 35);
+  }
+}
+
+function sfxTimeUp() {
+  playTone(220, 0.5, 'sawtooth', 0.12);
+  setTimeout(() => playTone(146, 0.8, 'sawtooth', 0.1), 300);
+}
+
+function sfxCorrect() { playTone(523,0.15); setTimeout(()=>playTone(659,0.15),100); setTimeout(()=>playTone(784,0.3),200); }
+function sfxWrong() { playTone(311,0.3,'sawtooth',0.07); setTimeout(()=>playTone(233,0.5,'sawtooth',0.05),200); }
+function sfxSelect() { playTone(440,0.08,'sine',0.05); }
+function sfxLevelUp() { playTone(523,0.1); setTimeout(()=>playTone(659,0.1),80); setTimeout(()=>playTone(784,0.1),160); setTimeout(()=>playTone(1047,0.25),240); }
+function sfxFanfare() { [523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>playTone(f,0.25,'sine',0.1),i*120)); }
+function sfxCheckpoint() {
+  [392,523,659,784,1047].forEach((f,i)=>setTimeout(()=>playTone(f,0.2),i*150));
+  setTimeout(()=>{[1047,1319,1568].forEach((f,i)=>setTimeout(()=>playTone(f,0.35,'sine',0.12),i*100))},800);
+}
+
+/* ═══════════════════════════════════════════
+   UTILITY FUNCTIONS & TIMER
+   ═══════════════════════════════════════════ */
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  const target = document.getElementById(id);
+  if (target) target.classList.remove('hidden');
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.remove('active');
+  if (state.isAnswering) {
+    resumeTimer();
+    duckBgm(false);
+  }
+}
+
+/* ── 1-Minute Question Countdown Timer with Heartbeat Suspense ── */
+function startQuestionTimer() {
+  stopTimer();
+  state.timeLeft = 60;
+  state.isTimerPaused = false;
+  updateTimerUI();
+  // Play initial heartbeat tick
+  sfxTick(false);
+  
+  state.timerInterval = setInterval(() => {
+    if (state.isTimerPaused || !state.isAnswering) return;
+    
+    state.timeLeft--;
+    updateTimerUI();
+    
+    if (state.timeLeft > 0) {
+      // Play suspenseful tick on EVERY second!
+      sfxTick(state.timeLeft <= 15);
+    }
+    
+    if (state.timeLeft <= 0) {
+      stopTimer();
+      handleTimeOut();
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  state.isTimerPaused = true;
+}
+
+function resumeTimer() {
+  state.isTimerPaused = false;
+}
+
+function stopTimer() {
+  if (state.timerInterval) {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+}
+
+function updateTimerUI() {
+  const badge = document.getElementById('timer-badge');
+  const text = document.getElementById('timer-text');
+  if (!badge || !text) return;
+  
+  text.textContent = state.timeLeft;
+  badge.classList.remove('tick-pulse');
+  void badge.offsetWidth; // trigger reflow for pulse animation
+  badge.classList.add('tick-pulse');
+
+  if (state.timeLeft <= 15) {
+    badge.classList.add('warning');
+  } else {
+    badge.classList.remove('warning');
+  }
+}
+
+function handleTimeOut() {
+  if (!state.isAnswering) return;
+  state.isAnswering = false;
+  duckBgm(true);
+  sfxTimeUp();
+  
+  const q = state.questions[state.currentLevel];
+  const allBtns = document.querySelectorAll('.option-btn');
+  if (allBtns && allBtns[q.c]) {
+    allBtns[q.c].classList.add('correct');
+  }
+  allBtns.forEach(b => b.disabled = true);
+  
+  const sl = document.getElementById('spotlight');
+  if (sl) {
+    sl.classList.add('spotlight-wrong');
+    sl.classList.add('active');
+    setTimeout(() => sl.classList.remove('active', 'spotlight-wrong'), 2000);
+  }
+  
+  setTimeout(() => {
+    showTimeOutResult();
+  }, 1800);
+}
+
+function showTimeOutResult() {
+  stopTimer();
+  pauseBgm();
+  const safeIdx = getLastSafeLevel();
+  let finalLevel, finalTitle, icon, detail;
+  const finalScore = state.currentLevel;
+  
+  if (safeIdx >= 0) {
+    finalLevel = safeIdx + 1;
+    finalTitle = LEVELS[safeIdx].name;
+    icon = getRankIcon(finalTitle, finalLevel);
+    detail = `Waktu berpikir 1 menit telah habis di level ${state.currentLevel + 1} (${LEVELS[state.currentLevel].name}). Anda membawa pulang gelar kehormatan "${LEVELS[safeIdx].name}" dari titik aman terakhir.`;
+  } else {
+    finalLevel = 1;
+    finalTitle = 'Rakyat Jelata';
+    icon = getRankIcon(finalTitle, finalLevel);
+    detail = `Waktu berpikir 1 menit telah habis di level ${state.currentLevel + 1} (${LEVELS[state.currentLevel].name}). Anda menyandang gelar "Rakyat Jelata". Teruslah berjuang dan raih gelar yang lebih tinggi!`;
+  }
+  
+  saveGameRecord(
+    state.playerName,
+    finalTitle,
+    finalLevel,
+    finalScore,
+    finalLevel > 1 ? 'safe' : 'fail'
+  );
+  
+  document.getElementById('result-icon').textContent = icon;
+  document.getElementById('result-title').textContent = 'Waktu Berpikir Habis!';
+  document.getElementById('result-rank').textContent = `Pemain: ${escapeHtml(state.playerName)} • Gelar: ${icon} ${finalTitle}`;
+  document.getElementById('result-detail').textContent = detail;
+  document.getElementById('stat-correct').textContent = finalScore;
+  document.getElementById('stat-level').textContent = `${finalLevel} / 15`;
+  showScreen('screen-result');
+}
+
+/* ═══════════════════════════════════════════
+   CHECKPOINT MESSAGES
+   ═══════════════════════════════════════════ */
+const CHECKPOINT_DATA = {
+  4: { // Ksatria (index 4, level 5)
+    stars: "⭐ ⭐ ⭐ ⭐ ⭐",
+    icon: "⚔️",
+    title: "SELAMAT, KSATRIA!",
+    messages: [
+      "Luar biasa! Anda telah membuktikan keberanian dan pengetahuan Anda! Dengan 5 jawaban benar, Anda kini dinobatkan sebagai Ksatria kerajaan IPS. Gelar ini adalah titik aman pertama Anda — apapun yang terjadi selanjutnya, Anda tidak akan jatuh di bawah Ksatria!",
+      "Hebat! Pedang pengetahuan Anda sudah terasah tajam! Anda resmi menyandang gelar Ksatria dan telah mencapai titik aman pertama. Teruslah berjuang menuju puncak kerajaan!",
+      "Fantastis! Setiap Ksatria sejati membuktikan dirinya melalui ujian, dan Anda telah lulus dengan gemilang! Titik aman pertama sudah di tangan. Maju terus, sang Ksatria!"
+    ],
+    badge: "🛡️ Titik Aman 1 — Gelar Ksatria Diamankan!"
+  },
+  9: { // Adipati (index 9, level 10)
+    stars: "👑 ⭐ ⭐ ⭐ ⭐ ⭐ 👑",
+    icon: "👑",
+    title: "LUAR BIASA, ADIPATI!",
+    messages: [
+      "Tak terkalahkan! Dengan 10 jawaban benar berturut-turut, Anda telah meraih gelar Adipati — penguasa wilayah yang disegani! Ini adalah titik aman kedua Anda. Tinggal 5 langkah lagi menuju singgasana Kaisar! Apakah Anda siap?",
+      "Menakjubkan! Dari 120 soal yang ada, Anda telah menaklukkan 10 di antaranya dengan gemilang! Gelar Adipati kini menjadi milik Anda, sebuah pencapaian yang membanggakan. Titik aman kedua sudah aman — menuju mahkota Kaisar!",
+      "Sangat mengagumkan! Pengetahuan IPS Anda layaknya seorang bangsawan sejati! Gelar Adipati telah diamankan sebagai titik aman kedua Anda. Lima soal lagi menuju tahta tertinggi. Semangat, Yang Mulia!"
+    ],
+    badge: "👑 Titik Aman 2 — Gelar Adipati Diamankan!"
+  },
+  14: { // Kaisar (index 14, level 15)
+    stars: "👑 🌟 ⭐ 🌟 ⭐ 🌟 👑",
+    icon: "👑",
+    title: "MAHA AGUNG, KAISAR!",
+    messages: [
+      "SEMPURNA! Anda telah menjawab semua 15 soal dengan benar dan meraih gelar tertinggi — KAISAR IPS! Seluruh kerajaan tunduk pada pengetahuan Anda yang luar biasa. Anda adalah penakluk sejati Konsep Dasar IPS SD!",
+      "TAK TERTANDINGI! Dari Rakyat Jelata hingga Kaisar, perjalanan Anda sungguh legendaris! 15 jawaban benar sempurna — Anda layak menduduki singgasana tertinggi kerajaan IPS. Selamat, Paduka Yang Mulia Kaisar!",
+      "LEGENDARIS! Anda telah membuktikan bahwa pengetahuan adalah kekuatan terbesar! Dengan menjawab 15 soal sempurna, Anda resmi dinobatkan sebagai KAISAR — penguasa tertinggi kerajaan IPS!"
+    ],
+    badge: "🏆 PENCAPAIAN TERTINGGI — KAISAR IPS!"
+  }
+};
+
+/* ═══════════════════════════════════════════
+   GAME STATE & START
+   ═══════════════════════════════════════════ */
+function startGame() {
+  const currentName = state.playerName || 'Pejuang IPS';
+  state = {
+    playerName: currentName,
+    currentLevel: 0,
+    questions: shuffle(QUESTIONS).slice(0, 15),
+    lifelines: { fiftyFifty: true, audience: true, phone: true },
+    answered: 0,
+    isAnswering: false,
+    eliminated: []
+  };
+  
+  const badge = document.getElementById('player-badge-text');
+  if (badge) badge.textContent = state.playerName;
+  
+  document.getElementById('ll-5050').disabled = false;
+  document.getElementById('ll-audience').disabled = false;
+  document.getElementById('ll-phone').disabled = false;
+  buildLadder();
+  showScreen('screen-game');
+  playBgm();
+  setTimeout(() => loadQuestion(), 400);
+}
+
+function buildLadder() {
+  const ladder = document.getElementById('level-ladder');
+  ladder.innerHTML = '';
+  for (let i = LEVELS.length - 1; i >= 0; i--) {
+    const lv = LEVELS[i];
+    const div = document.createElement('div');
+    div.className = 'level-item' + (lv.safe ? ' safe' : '') + (i === 0 ? ' current' : '');
+    div.id = `level-${i}`;
+    div.innerHTML = `<span class="level-num">${i + 1}</span><span class="level-icon">${lv.icon}</span><span class="level-name">${lv.name}${lv.safe ? ' ★' : ''}</span>`;
+    ladder.appendChild(div);
+  }
+}
+
+function updateLadder() {
+  for (let i = 0; i < LEVELS.length; i++) {
+    const el = document.getElementById(`level-${i}`);
+    el.classList.remove('current', 'passed');
+    if (i < state.currentLevel) el.classList.add('passed');
+    if (i === state.currentLevel) el.classList.add('current');
+  }
+  const cur = document.getElementById(`level-${state.currentLevel}`);
+  if (cur) cur.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function loadQuestion() {
+  const q = state.questions[state.currentLevel];
+  const letters = ['A', 'B', 'C', 'D'];
+  document.getElementById('question-number').textContent = `SOAL ${state.currentLevel + 1} DARI 15`;
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('level-badge').innerHTML = `<span id="player-badge-text" style="color:var(--gold);font-weight:700;">${escapeHtml(state.playerName)}</span> • Level ${state.currentLevel + 1} — ${LEVELS[state.currentLevel].name}`;
+
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  letters.forEach((letter, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn'; btn.id = `option-${i}`;
+    btn.innerHTML = `<span class="option-letter">${letter}</span><span class="option-text">${q.a[i]}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    grid.appendChild(btn);
+  });
+  state.isAnswering = true;
+  state.eliminated = [];
+  updateLadder();
+  startQuestionTimer();
+  duckBgm(false);
+}
+
+function selectAnswer(idx) {
+  if (!state.isAnswering) return;
+  state.isAnswering = false;
+  stopTimer();
+  sfxSelect();
+  const q = state.questions[state.currentLevel];
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns[idx].classList.add('selected');
+  allBtns.forEach(b => b.disabled = true);
+
+  setTimeout(() => {
+    const isCorrect = idx === q.c;
+    if (isCorrect) {
+      allBtns[idx].classList.remove('selected');
+      allBtns[idx].classList.add('correct');
+      sfxCorrect();
+      const sl = document.getElementById('spotlight');
+      sl.classList.remove('spotlight-wrong'); sl.classList.add('active');
+      setTimeout(() => sl.classList.remove('active'), 1500);
+
+      // Check KAISAR win
+      if (state.currentLevel === 14) {
+        sfxFanfare();
+        duckBgm(true);
+        setTimeout(() => {
+          showCheckpoint(14);
+        }, 1500);
+        return;
+      }
+
+      state.currentLevel++;
+      state.answered++;
+
+      // Check for checkpoint
+      if (CHECKPOINT_DATA[state.currentLevel]) {
+        duckBgm(true);
+        setTimeout(() => showCheckpoint(state.currentLevel), 1200);
+      } else {
+        sfxLevelUp();
+        setTimeout(() => showLevelUp(state.currentLevel), 600);
+        setTimeout(() => loadQuestion(), 2000);
+      }
+    } else {
+      allBtns[idx].classList.remove('selected');
+      allBtns[idx].classList.add('wrong');
+      allBtns[q.c].classList.add('correct');
+      sfxWrong();
+      duckBgm(true);
+      const sl = document.getElementById('spotlight');
+      sl.classList.add('spotlight-wrong'); sl.classList.add('active');
+      setTimeout(() => { sl.classList.remove('active','spotlight-wrong'); }, 2000);
+      setTimeout(() => showResult(false), 2500);
+    }
+  }, 1500);
+}
+
+/* ═══════════════════════════════════════════
+   CHECKPOINT CELEBRATION
+   ═══════════════════════════════════════════ */
+function showCheckpoint(levelIdx) {
+  stopTimer();
+  duckBgm(true);
+  const data = CHECKPOINT_DATA[levelIdx];
+  if (!data) return;
+  const lv = LEVELS[levelIdx];
+
+  const content = document.getElementById('checkpoint-content');
+  content.classList.remove('animate');
+  void content.offsetWidth; // reflow
+  content.classList.add('animate');
+
+  document.getElementById('checkpoint-stars').textContent = data.stars;
+  document.getElementById('checkpoint-shield').textContent = data.icon;
+  document.getElementById('checkpoint-title').textContent = data.title;
+  document.getElementById('checkpoint-rank').textContent = `${escapeHtml(state.playerName)}, Anda kini seorang ${lv.name}!`;
+  const msgs = data.messages;
+  document.getElementById('checkpoint-message').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+  document.getElementById('checkpoint-badge').textContent = data.badge;
+
+  // For Kaisar, change button text
+  const continueBtn = document.getElementById('checkpoint-continue');
+  if (levelIdx === 14) {
+    continueBtn.textContent = '🏆 LIHAT HASIL';
+    continueBtn.onclick = () => { closeCheckpoint(); showResult(true); };
+  } else {
+    continueBtn.textContent = 'LANJUTKAN ▸';
+    continueBtn.onclick = () => { closeCheckpoint(); loadQuestion(); };
+  }
+
+  document.getElementById('checkpoint-overlay').classList.add('active');
+  sfxCheckpoint();
+  spawnConfetti();
+}
+
+function closeCheckpoint() {
+  document.getElementById('checkpoint-overlay').classList.remove('active');
+  duckBgm(false);
+}
+
+function showLevelUp(level) {
+  const lv = LEVELS[level];
+  const overlay = document.getElementById('levelup-overlay');
+  document.getElementById('levelup-icon').textContent = lv.icon;
+  document.getElementById('levelup-text').textContent = 'Naik Level!';
+  document.getElementById('levelup-rank').textContent = `${lv.name}`;
+  overlay.classList.add('active');
+  setTimeout(() => overlay.classList.remove('active'), 1400);
+}
+
+function getLastSafeLevel() {
+  for (let i = state.currentLevel - 1; i >= 0; i--) { if (LEVELS[i].safe) return i; }
+  return -1;
+}
+
+function showResult(won) {
+  stopTimer();
+  pauseBgm();
+  let finalLevel, finalTitle, icon, detail;
+  const finalScore = won ? 15 : state.currentLevel;
+  
+  if (won) {
+    finalLevel = 15; finalTitle = 'KAISAR'; icon = '👑';
+    detail = `Luar biasa, ${escapeHtml(state.playerName)}! Anda telah menjawab semua 15 soal dengan benar dan menjadi KAISAR IPS! Pengetahuan Anda sungguh tak tertandingi di seluruh kerajaan!`;
+    spawnConfetti();
+  } else {
+    const safeIdx = getLastSafeLevel();
+    if (safeIdx >= 0) {
+      finalLevel = safeIdx + 1; finalTitle = LEVELS[safeIdx].name; icon = getRankIcon(finalTitle, finalLevel);
+      detail = `Sayang sekali, ${escapeHtml(state.playerName)}, jawaban Anda salah di level ${state.currentLevel + 1} (${LEVELS[state.currentLevel].name}). Anda membawa pulang gelar kehormatan "${LEVELS[safeIdx].name}" dari titik aman terakhir.`;
+    } else {
+      finalLevel = 1; finalTitle = 'Rakyat Jelata'; icon = getRankIcon(finalTitle, finalLevel);
+      detail = `Sayang sekali, ${escapeHtml(state.playerName)}, jawaban Anda salah di level ${state.currentLevel + 1} (${LEVELS[state.currentLevel].name}). Anda menyandang gelar dasar "Rakyat Jelata". Teruslah berjuang dan raih gelar yang lebih tinggi!`;
+    }
+  }
+  
+  // Save record to local storage
+  saveGameRecord(
+    state.playerName,
+    finalTitle,
+    finalLevel,
+    finalScore,
+    won ? 'win' : (finalLevel > 1 ? 'safe' : 'fail')
+  );
+
+  document.getElementById('result-icon').textContent = icon;
+  document.getElementById('result-title').textContent = won ? 'SELAMAT, KAISAR!' : 'Permainan Selesai!';
+  document.getElementById('result-rank').textContent = `Pemain: ${escapeHtml(state.playerName)} • Gelar: ${icon} ${finalTitle}`;
+  document.getElementById('result-detail').textContent = detail;
+  document.getElementById('stat-correct').textContent = finalScore;
+  document.getElementById('stat-level').textContent = `${finalLevel} / 15`;
+  showScreen('screen-result');
+}
+
+function walkAway() {
+  if (!state.isAnswering) return;
+  state.isAnswering = false;
+  stopTimer();
+  pauseBgm();
+  const cl = state.currentLevel;
+  let finalLevel, finalTitle, icon, detail;
+  if (cl > 0) {
+    finalLevel = cl; finalTitle = LEVELS[cl - 1].name; icon = getRankIcon(finalTitle, finalLevel);
+    detail = `${escapeHtml(state.playerName)} memilih mundur dengan selamat. Gelar tertinggi: "${LEVELS[cl - 1].name}". Keputusan yang sangat bijaksana!`;
+  } else {
+    finalLevel = 1; finalTitle = 'Rakyat Jelata'; icon = getRankIcon(finalTitle, finalLevel);
+    detail = 'Anda memilih mundur sebelum menjawab soal pertama dengan gelar dasar "Rakyat Jelata".';
+  }
+  
+  // Save record
+  saveGameRecord(
+    state.playerName,
+    finalTitle,
+    finalLevel,
+    cl,
+    'walk'
+  );
+
+  document.getElementById('result-icon').textContent = icon;
+  document.getElementById('result-title').textContent = 'Anda Memilih Mundur';
+  document.getElementById('result-rank').textContent = `Pemain: ${escapeHtml(state.playerName)} • Gelar: ${icon} ${finalTitle}`;
+  document.getElementById('result-detail').textContent = detail;
+  document.getElementById('stat-correct').textContent = cl;
+  document.getElementById('stat-level').textContent = `${finalLevel} / 15`;
+  showScreen('screen-result');
+}
+function quitGame() {
+  stopTimer();
+  pauseBgm();
+  showScreen('screen-start');
+}
+
+function goToHome() {
+  stopTimer();
+  pauseBgm();
+  showScreen('screen-start');
+  setTimeout(() => {
+    const input = document.getElementById('player-name');
+    if (input) {
+      input.focus();
+      input.select();
+    }
+  }, 100);
+}
+
+/* ── DOM Init ── */
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const lastPlayer = localStorage.getItem('raja_ips_last_player');
+    const input = document.getElementById('player-name');
+    if (lastPlayer && input) {
+      input.value = lastPlayer;
+    }
+    if (input) {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleStartGame();
+      });
+    }
+  } catch(e) {}
+});
+
+/* ═══════════════════════════════════════════
+   LIFELINES
+   ═══════════════════════════════════════════ */
+function useFiftyFifty() {
+  if (!state.lifelines.fiftyFifty || !state.isAnswering) return;
+  state.lifelines.fiftyFifty = false;
+  document.getElementById('ll-5050').disabled = true;
+  sfxSelect();
+  const q = state.questions[state.currentLevel];
+  const wrong = shuffle([0,1,2,3].filter(i => i !== q.c)).slice(0, 2);
+  wrong.forEach(i => {
+    document.getElementById(`option-${i}`).classList.add('eliminated');
+    document.getElementById(`option-${i}`).onclick = null;
+    state.eliminated.push(i);
+  });
+}
+
+function useAskAudience() {
+  if (!state.lifelines.audience || !state.isAnswering) return;
+  state.lifelines.audience = false;
+  document.getElementById('ll-audience').disabled = true;
+  pauseTimer();
+  duckBgm(true);
+  sfxSelect();
+  const q = state.questions[state.currentLevel];
+  const letters = ['A','B','C','D'];
+  const pcts = genAudienceVotes(q.c, state.eliminated);
+  const bc = document.getElementById('poll-bars');
+  bc.innerHTML = '';
+  letters.forEach((l, i) => {
+    const g = document.createElement('div'); g.className = 'poll-bar-group';
+    const isE = state.eliminated.includes(i);
+    g.innerHTML = `<div class="poll-percent">${isE?'—':pcts[i]+'%'}</div><div class="poll-bar-wrap"><div class="poll-bar" style="height:0%"></div></div><div class="poll-label">${l}</div>`;
+    bc.appendChild(g);
+    if (!isE) setTimeout(() => { g.querySelector('.poll-bar').style.height = pcts[i]+'%'; }, 300+i*150);
+  });
+  document.getElementById('modal-audience').classList.add('active');
+}
+
+function genAudienceVotes(ci, elim) {
+  const v = [0,0,0,0];
+  const avail = [0,1,2,3].filter(i => !elim.includes(i));
+  const cv = 40 + Math.floor(Math.random() * 31);
+  v[ci] = cv;
+  let rem = 100 - cv;
+  const oth = avail.filter(i => i !== ci);
+  oth.forEach((idx, i) => {
+    if (i === oth.length - 1) { v[idx] = rem; } else {
+      const s = Math.floor(Math.random() * (rem / (oth.length - i)));
+      v[idx] = s; rem -= s;
+    }
+  });
+  return v;
+}
+
+function usePhoneFriend() {
+  if (!state.lifelines.phone || !state.isAnswering) return;
+  state.lifelines.phone = false;
+  document.getElementById('ll-phone').disabled = true;
+  pauseTimer();
+  duckBgm(true);
+  sfxPhoneRing();
+  sfxSelect();
+  const q = state.questions[state.currentLevel];
+  const letters = ['A','B','C','D'];
+  const friend = FRIENDS[Math.floor(Math.random()*FRIENDS.length)];
+  let si;
+  if (Math.random() < 0.80) { si = q.c; } else {
+    const wo = [0,1,2,3].filter(i => i!==q.c && !state.eliminated.includes(i));
+    si = wo[Math.floor(Math.random()*wo.length)];
+  }
+  const conf = 55 + Math.floor(Math.random()*41);
+  const hints = [
+    `Halo! Hmm, kalau tidak salah jawabannya adalah <strong>${letters[si]}. ${q.a[si]}</strong>. Saya cukup yakin tentang ini.`,
+    `Halo teman! Saya pernah belajar materi ini! Menurut saya jawabannya <strong>${letters[si]}. ${q.a[si]}</strong>.`,
+    `Pertanyaan menarik! Saya rasa jawabannya <strong>${letters[si]}. ${q.a[si]}</strong>, tapi periksa lagi ya.`,
+    `Oh halo! Saya tahu ini! Jawabannya pasti <strong>${letters[si]}. ${q.a[si]}</strong>.`
+  ];
+  document.getElementById('phone-dialog').innerHTML = `
+    <div class="phone-avatar">${friend.avatar}</div>
+    <div class="phone-name">📞 Sedang Menghubungi: ${friend.name}...</div>
+    <div class="phone-message" style="margin-top:0.6rem;">"${hints[Math.floor(Math.random()*hints.length)]}"</div>
+    <div class="phone-confidence">Tingkat Keyakinan: ${conf}%</div>
+    <div class="confidence-bar"><div class="confidence-fill" style="width:0%"></div></div>`;
+  document.getElementById('modal-phone').classList.add('active');
+  setTimeout(() => {
+    const fill = document.querySelector('.confidence-fill');
+    if (fill) fill.style.width = conf + '%';
+  }, 300);
+}
+
+/* ═══════════════════════════════════════════
+   CONFETTI
+   ═══════════════════════════════════════════ */
+function spawnConfetti() {
+  const c = document.getElementById('confetti-container'); c.innerHTML = '';
+  const colors = ['#ffd700','#00e5ff','#ff3366','#00ff88','#ff9500','#a855f7','#ff6ec7','#fff'];
+  for (let i = 0; i < 80; i++) {
+    const p = document.createElement('div'); p.className = 'confetti-piece';
+    p.style.left = Math.random()*100+'%';
+    p.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+    p.style.width = (6+Math.random()*10)+'px';
+    p.style.height = (6+Math.random()*10)+'px';
+    p.style.borderRadius = Math.random()>0.5?'50%':'2px';
+    p.style.animationDuration = (2+Math.random()*3)+'s';
+    p.style.animationDelay = Math.random()*2+'s';
+    c.appendChild(p);
+  }
+  setTimeout(() => { c.innerHTML = ''; }, 7000);
+}
+
+/* ═══════════════════════════════════════════
+   BACKGROUND PARTICLES — FESTIVE & CHEERFUL
+   ═══════════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('bg-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  const PARTICLE_COUNT = 65;
+
+  const COLOR_PALETTE = [
+    '255,215,0',   // Gold
+    '0,229,255',   // Electric Cyan
+    '255,110,199', // Radiant Pink
+    '0,255,136',   // Emerald Green
+    '255,165,0',   // Sun Orange
+    '168,85,247',  // Royal Violet
+    '255,255,255'  // Pure White
+  ];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    particles.push(createParticle());
+  }
+
+  function createParticle() {
+    const typeRand = Math.random();
+    let type = 'circle';
+    if (typeRand > 0.65) type = 'star';
+    else if (typeRand > 0.35) type = 'confetti';
+
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -0.2 - Math.random() * 0.4, // float upwards gently
+      size: type === 'confetti' ? 4 + Math.random() * 5 : 1.2 + Math.random() * 2.8,
+      rotation: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.04,
+      alpha: 0.15 + Math.random() * 0.4,
+      baseAlpha: 0.15 + Math.random() * 0.4,
+      twinkleSpeed: 0.02 + Math.random() * 0.03,
+      color: COLOR_PALETTE[Math.floor(Math.random() * COLOR_PALETTE.length)],
+      type: type
+    };
+  }
+
+  function drawStar(cx, cy, spikes, outerRadius, innerRadius, fillStyle) {
+    let rot = Math.PI / 2 * 3;
+    let x = cx;
+    let y = cy;
+    const step = Math.PI / spikes;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - outerRadius);
+    for (let i = 0; i < spikes; i++) {
+      x = cx + Math.cos(rot) * outerRadius;
+      y = cy + Math.sin(rot) * outerRadius;
+      ctx.lineTo(x, y);
+      rot += step;
+
+      x = cx + Math.cos(rot) * innerRadius;
+      y = cy + Math.sin(rot) * innerRadius;
+      ctx.lineTo(x, y);
+      rot += step;
+    }
+    ctx.lineTo(cx, cy - outerRadius);
+    ctx.closePath();
+    ctx.fillStyle = fillStyle;
+    ctx.fill();
+  }
+
+  function anim() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rotation += p.rotSpeed;
+      p.alpha = p.baseAlpha * (0.6 + 0.4 * Math.sin(Date.now() * 0.002 * (p.twinkleSpeed * 50)));
+
+      // Wrap edges
+      if (p.y < -20) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+      if (p.x < -20) p.x = canvas.width + 10;
+      if (p.x > canvas.width + 20) p.x = -10;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+
+      if (p.type === 'star') {
+        drawStar(0, 0, 4, p.size * 1.6, p.size * 0.6, `rgba(${p.color},${p.alpha * 1.2})`);
+      } else if (p.type === 'confetti') {
+        ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    // Draw festive soft golden connection threads
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 90) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(255,215,0,${0.05 * (1 - dist / 90)})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(anim);
+  }
+  anim();
+})();
+</script>
+</body>
+</html>
