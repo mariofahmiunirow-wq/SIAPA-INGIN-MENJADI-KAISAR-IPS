@@ -1308,6 +1308,526 @@ body {
   box-shadow: 0 0 35px rgba(0, 229, 255, 0.5);
 }
 
+.btn-certificate {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 0.85rem 2.2rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ffe55a 0%, #ffd700 45%, #ff9500 100%);
+  border: 2px solid #fff5c0;
+  color: var(--navy-deep);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: var(--transition-bounce);
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.45), 0 4px 15px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+.btn-certificate:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.7), 0 6px 20px rgba(0,0,0,0.35);
+  background: linear-gradient(135deg, #ffffff 0%, #ffe55a 40%, #ffd700 100%);
+}
+.btn-certificate::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+  animation: shimmer 2.5s infinite;
+}
+
+/* ── Certificate Modal Styling ── */
+.modal-content.modal-certificate-content {
+  max-width: 960px;
+  width: 95vw;
+  max-height: 92vh;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(155deg, rgba(14,21,56,0.98), rgba(6,10,30,0.99));
+  border: 1.5px solid rgba(255,215,0,0.35);
+  box-shadow: 0 0 100px rgba(255, 215, 0, 0.18), 0 25px 70px rgba(0,0,0,0.6);
+}
+
+.cert-scroll-wrapper {
+  overflow-y: auto;
+  flex: 1;
+  padding: 0.4rem;
+  display: flex;
+  justify-content: center;
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy-light) transparent;
+}
+
+/* The Grand Royal Certificate Sheet */
+.cert-paper {
+  width: 100%;
+  max-width: 860px;
+  aspect-ratio: 1.414 / 1;
+  min-height: 520px;
+  background: radial-gradient(circle at 50% 30%, #0d173d 0%, #070d24 70%, #030612 100%);
+  border: 8px double #ffd700;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.6), inset 0 0 60px rgba(0,0,0,0.6), inset 0 0 25px rgba(255,215,0,0.15);
+  position: relative;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.cert-inner-border {
+  border: 1.5px solid rgba(255, 215, 0, 0.5);
+  border-radius: 6px;
+  height: 100%;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  background: linear-gradient(180deg, rgba(20,35,92,0.3) 0%, rgba(10,18,48,0.5) 100%);
+}
+
+.cert-watermark-crown {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 15rem;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.cert-top-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 0.1rem;
+  position: relative;
+  z-index: 1;
+}
+.cert-royal-crown {
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 15px rgba(255,215,0,0.7));
+  animation: crown-float 3s ease-in-out infinite;
+}
+.cert-sparkle-l, .cert-sparkle-r {
+  font-size: 1.1rem;
+  color: var(--gold-bright);
+}
+
+.cert-kingdom-title {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cert-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff5c0 0%, #ffd700 40%, #ff9500 70%, #00e5ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0.1rem 0 0.25rem 0;
+  text-shadow: 0 0 20px rgba(255,215,0,0.25);
+  position: relative;
+  z-index: 1;
+}
+
+.cert-ribbon-sub {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 2px;
+  color: rgba(240,240,245,0.75);
+  text-transform: uppercase;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cert-player-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-align: center;
+  margin: 0.35rem 0 0.15rem 0;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.4), 0 2px 4px rgba(0,0,0,0.8);
+  position: relative;
+  z-index: 1;
+}
+
+.cert-divider-line {
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 0.4rem auto;
+  position: relative;
+  z-index: 1;
+}
+
+.cert-statement {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: rgba(240,240,245,0.85);
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 0.45rem auto;
+  position: relative;
+  z-index: 1;
+}
+
+.cert-rank-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(0,229,255,0.1));
+  border: 1.5px solid rgba(255, 215, 0, 0.45);
+  border-radius: 50px;
+  padding: 0.4rem 1.6rem;
+  margin: 0 auto 0.55rem auto;
+  box-shadow: 0 0 25px rgba(255,215,0,0.2), inset 0 0 15px rgba(255,215,0,0.08);
+  position: relative;
+  z-index: 1;
+}
+.cert-rank-icon {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.cert-rank-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+.cert-rank-desc {
+  font-size: 0.62rem;
+  color: var(--cyan-bright);
+  font-weight: 600;
+}
+
+.cert-meta-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  max-width: 620px;
+  margin: 0 auto 0.55rem auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.cert-stat-item {
+  background: rgba(6, 10, 30, 0.7);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  border-radius: 8px;
+  padding: 0.3rem 0.45rem;
+  text-align: center;
+}
+.cert-stat-label {
+  display: block;
+  font-size: 0.54rem;
+  font-family: var(--font-display);
+  color: rgba(240,240,245,0.55);
+  letter-spacing: 0.5px;
+}
+.cert-stat-value {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold-pale);
+  margin-top: 0.1rem;
+}
+
+.cert-footer-section {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0.35rem 1rem 0 1rem;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  position: relative;
+  z-index: 1;
+}
+.cert-foot-col {
+  flex: 1;
+}
+.cert-foot-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.cert-royal-seal {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe55a 0%, #ffd700 40%, #c48b00 80%, #7a5200 100%);
+  border: 3px solid #fff5c0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 28px rgba(255,215,0,0.48), inset 0 0 14px rgba(0,0,0,0.4);
+  position: relative;
+  flex-shrink: 0;
+}
+.cert-royal-seal::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1.5px dashed #6b4700;
+}
+.seal-inner {
+  text-align: center;
+  line-height: 1.1;
+  padding: 4px;
+}
+.seal-icon {
+  font-size: 1.85rem;
+  display: block;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+.seal-text-top {
+  font-family: var(--font-display);
+  font-size: 0.44rem;
+  font-weight: 900;
+  color: #3b2300;
+  letter-spacing: 0.6px;
+  display: block;
+  line-height: 1.1;
+}
+.seal-text-main {
+  font-family: var(--font-display);
+  font-size: 0.54rem;
+  font-weight: 900;
+  color: #201000;
+  letter-spacing: 0.8px;
+  display: block;
+  margin-top: 1px;
+  line-height: 1.1;
+}
+
+.cert-foot-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.cert-sign-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 210px;
+}
+.cert-sign-date {
+  font-size: 0.72rem;
+  color: rgba(240,240,245,0.85);
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+  width: 100%;
+}
+.cert-sign-space {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+  margin-bottom: 4px;
+}
+.cert-sign-sig {
+  font-family: 'Brush Script MT', 'Dancing Script', cursive, sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--cyan-bright);
+  transform: rotate(-4deg);
+  text-shadow: 0 0 10px rgba(0,229,255,0.45);
+  line-height: 1;
+}
+.cert-sign-stamp {
+  position: absolute;
+  right: -10px;
+  top: -6px;
+  font-size: 0.62rem;
+  font-weight: 900;
+  color: var(--green);
+  border: 2px solid var(--green);
+  padding: 2px 6px;
+  border-radius: 4px;
+  transform: rotate(10deg);
+  opacity: 0.95;
+  letter-spacing: 0.8px;
+  box-shadow: 0 0 10px rgba(0, 230, 118, 0.35);
+  background: rgba(0, 230, 118, 0.08);
+}
+.cert-sign-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  padding-top: 4px;
+  width: 100%;
+  letter-spacing: 0.3px;
+}
+.cert-sign-title {
+  font-size: 0.52rem;
+  color: rgba(240,240,245,0.65);
+  margin-top: 2px;
+  width: 100%;
+}
+
+/* Modal Actions */
+.cert-modal-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+}
+
+.btn-cert-download {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.65rem 1.4rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, #ffd700, #ff9500);
+  color: var(--navy-deep);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: var(--transition-bounce);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+.btn-cert-download:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.5);
+  background: linear-gradient(135deg, #ffe55a, #ffd700);
+}
+
+.btn-cert-print {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.65rem 1.4rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--cyan);
+  background: linear-gradient(135deg, rgba(0,229,255,0.2), rgba(0,140,255,0.35));
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: var(--transition-bounce);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+}
+.btn-cert-print:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: linear-gradient(135deg, var(--cyan), #0099ff);
+  color: var(--navy-deep);
+  box-shadow: 0 0 35px rgba(0, 229, 255, 0.5);
+}
+
+/* ═══════════════════════════════════════════
+   PRINT MEDIA QUERY — A4 LANDSCAPE CERTIFICATE
+   ═══════════════════════════════════════════ */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #070d24 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+  }
+  body > *:not(#modal-certificate),
+  #modal-certificate .cert-modal-header,
+  #modal-certificate .cert-modal-actions,
+  #bg-canvas, .stage-light, .vignette, .spotlight, .confetti-container {
+    display: none !important;
+  }
+  #modal-certificate {
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .modal-certificate-content {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+  }
+  .cert-scroll-wrapper {
+    overflow: visible !important;
+    max-height: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  .cert-paper {
+    width: 280mm !important;
+    height: 195mm !important;
+    max-width: 280mm !important;
+    max-height: 195mm !important;
+    box-shadow: none !important;
+    margin: auto !important;
+    page-break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
 /* ═══════════════════════════════════════════
    CONFETTI
    ═══════════════════════════════════════════ */
@@ -1531,6 +2051,9 @@ body {
       </div>
     </div>
     <div class="start-btn-group" style="margin-top: 1.3rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem;">
+      <button class="btn-certificate" onclick="openCertificateModal()" title="Buka dan Cetak Piagam Sertifikat Kehormatan">
+        📜 LIHAT & CETAK SERTIFIKAT
+      </button>
       <button class="btn-home" onclick="goToHome()" title="Kembali ke layar utama untuk ganti nama pemain">
         🏠 BERANDA / GANTI NAMA
       </button>
@@ -1599,6 +2122,102 @@ body {
     <h3 class="modal-title">📞 Telepon Teman</h3>
     <div class="phone-dialog" id="phone-dialog"></div>
     <button class="modal-close" onclick="closeModal('modal-phone')">Terima Kasih!</button>
+  </div>
+</div>
+
+<!-- ══════════ CERTIFICATE MODAL ══════════ -->
+<div class="modal-overlay" id="modal-certificate">
+  <div class="modal-content modal-certificate-content">
+    <div class="cert-modal-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+      <h3 class="modal-title" style="margin:0;font-size:1.15rem;text-align:left;">📜 Piagam Kehormatan Kerajaan IPS</h3>
+      <span style="font-size:0.75rem;color:var(--gold-pale);opacity:0.85;">Dokumen Resmi Hasil Pencapaian</span>
+    </div>
+
+    <!-- The Printable & Previewable Certificate Paper -->
+    <div class="cert-scroll-wrapper">
+      <div class="cert-paper" id="royal-certificate-paper">
+        <div class="cert-inner-border">
+          <div class="cert-watermark-crown">👑</div>
+          
+          <div class="cert-top-emblem">
+            <span class="cert-sparkle-l">✨</span>
+            <div class="cert-royal-crown">👑</div>
+            <span class="cert-sparkle-r">✨</span>
+          </div>
+
+          <div class="cert-kingdom-title">KERAJAAN ILMU PENGETAHUAN SOSIAL</div>
+          <div class="cert-main-title">PIAGAM GELAR KEHORMATAN</div>
+          <div class="cert-ribbon-sub">TITAH DIANUGERAHKAN DENGAN SEGALA KEMULIAAN KEPADA:</div>
+
+          <div class="cert-player-name" id="cert-player-name">RADEN MARIO FAHMI</div>
+          <div class="cert-divider-line"></div>
+
+          <div class="cert-statement">
+            Atas ketangkasan nalar, dedikasi pemikiran, dan ketuntasan penguasaan materi <strong>Konsep Dasar IPS SD</strong>, dengan ini resmi dinobatkan dan menyandang gelar kehormatan:
+          </div>
+
+          <div class="cert-rank-box" id="cert-rank-box">
+            <div class="cert-rank-icon" id="cert-rank-icon">👑</div>
+            <div class="cert-rank-text-group">
+              <div class="cert-rank-title" id="cert-rank-title">KAISAR IPS</div>
+              <div class="cert-rank-desc" id="cert-rank-desc">Penguasa Tertinggi & Penakluk Sempurna</div>
+            </div>
+          </div>
+
+          <div class="cert-meta-stats">
+            <div class="cert-stat-item">
+              <span class="cert-stat-label">PENCAPAIAN SKOR</span>
+              <span class="cert-stat-value" id="cert-stat-score">15 / 15 Soal Benar</span>
+            </div>
+            <div class="cert-stat-item">
+              <span class="cert-stat-label">TINGKAT LEVEL</span>
+              <span class="cert-stat-value" id="cert-stat-level">Level 15 (Maksimal)</span>
+            </div>
+            <div class="cert-stat-item">
+              <span class="cert-stat-label">PREDIKAT</span>
+              <span class="cert-stat-value" id="cert-stat-predicate">Istimewa (Summa Cum Laude)</span>
+            </div>
+          </div>
+
+          <div class="cert-footer-section">
+            <div class="cert-foot-col cert-foot-left">
+              <div class="cert-royal-seal">
+                <div class="seal-inner">
+                  <span class="seal-icon">👑</span>
+                  <span class="seal-text-top">SIAPA INGIN MENJADI</span>
+                  <span class="seal-text-main">KAISAR IPS</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-foot-col cert-foot-right">
+              <div class="cert-sign-container">
+                <div class="cert-sign-date" id="cert-date-val">Tuban, 1 September 2026</div>
+                <div class="cert-sign-space">
+                  <span class="cert-sign-stamp">VERIFIED</span>
+                  <span class="cert-sign-sig">MFS</span>
+                </div>
+                <div class="cert-sign-name">Mario Fahmi Syahrial</div>
+                <div class="cert-sign-title">Pengembang & Penguji Materi IPS SD</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificate Modal Action Buttons -->
+    <div class="cert-modal-actions">
+      <button class="btn-cert-download" onclick="downloadCertificatePNG()" title="Unduh Sertifikat sebagai Gambar HD PNG (Kualitas Cetak)">
+        📥 Unduh Gambar (PNG HD)
+      </button>
+      <button class="btn-cert-print" onclick="printCertificatePDF()" title="Cetak langsung atau Simpan sebagai Dokumen PDF">
+        🖨️ Cetak / Simpan (PDF)
+      </button>
+      <button class="modal-close" style="margin:0;" onclick="closeModal('modal-certificate')">
+        Tutup
+      </button>
+    </div>
   </div>
 </div>
 
@@ -1845,6 +2464,7 @@ function saveGameRecord(playerName, rankTitle, levelNum, score, status) {
     const list = getHistory();
     const now = new Date();
     const dateStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    const serialNo = generateCertificateSerialNo(now);
     
     const record = {
       id: Date.now(),
@@ -1853,12 +2473,14 @@ function saveGameRecord(playerName, rankTitle, levelNum, score, status) {
       level: Math.max(1, levelNum || 1),
       score: score || 0,
       status: status, // 'win', 'safe', 'fail', 'walk'
-      date: dateStr
+      date: dateStr,
+      serialNo: serialNo
     };
     
     list.unshift(record);
     if (list.length > 50) list.pop();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    return record;
   } catch (e) {}
 }
 
@@ -1936,11 +2558,12 @@ function renderLeaderboardTable() {
     <table class="lb-table">
       <thead>
         <tr>
-          <th style="width:40px;text-align:center;">#</th>
+          <th style="width:36px;text-align:center;">#</th>
           <th>Nama Penantang</th>
           <th>Gelar Diraih</th>
           <th style="text-align:center;">Skor</th>
           <th>Status</th>
+          <th style="text-align:center;">Aksi</th>
           <th style="text-align:right;">Waktu</th>
         </tr>
       </thead>
@@ -1975,6 +2598,11 @@ function renderLeaderboardTable() {
         <td><span style="color:var(--cyan);font-weight:600;">${titleIcon} ${item.title}</span></td>
         <td style="text-align:center;font-weight:700;color:var(--gold);">${item.score}/15</td>
         <td>${statusBadge}</td>
+        <td style="text-align:center;">
+          <button onclick="openCertificateModalFromHistory(${item.id})" style="background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);color:var(--gold-bright);font-size:0.65rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:15px;cursor:pointer;transition:var(--transition);" onmouseover="this.style.background='rgba(255,215,0,0.28)'" onmouseout="this.style.background='rgba(255,215,0,0.12)'" title="Lihat dan cetak sertifikat pencapaian ini">
+            📜 Piagam
+          </button>
+        </td>
         <td style="text-align:right;font-size:0.68rem;opacity:0.6;">${item.date}</td>
       </tr>
     `;
@@ -2399,13 +3027,23 @@ function showTimeOutResult() {
     detail = `Waktu berpikir 1 menit telah habis di level ${state.currentLevel + 1} (${LEVELS[state.currentLevel].name}). Anda menyandang gelar "Rakyat Jelata". Teruslah berjuang dan raih gelar yang lebih tinggi!`;
   }
   
-  saveGameRecord(
+  const savedRecord = saveGameRecord(
     state.playerName,
     finalTitle,
     finalLevel,
     finalScore,
     finalLevel > 1 ? 'safe' : 'fail'
   );
+
+  state.currentCertificate = {
+    playerName: state.playerName || 'Pejuang IPS',
+    finalTitle: finalTitle,
+    finalLevel: finalLevel,
+    finalScore: finalScore,
+    icon: icon,
+    date: new Date(),
+    serialNo: (savedRecord && savedRecord.serialNo) ? savedRecord.serialNo : generateCertificateSerialNo()
+  };
   
   document.getElementById('result-icon').textContent = icon;
   document.getElementById('result-title').textContent = 'Waktu Berpikir Habis!';
@@ -2665,13 +3303,23 @@ function showResult(won) {
   }
   
   // Save record to local storage
-  saveGameRecord(
+  const savedRecord = saveGameRecord(
     state.playerName,
     finalTitle,
     finalLevel,
     finalScore,
     won ? 'win' : (finalLevel > 1 ? 'safe' : 'fail')
   );
+
+  state.currentCertificate = {
+    playerName: state.playerName || 'Pejuang IPS',
+    finalTitle: finalTitle,
+    finalLevel: finalLevel,
+    finalScore: finalScore,
+    icon: icon,
+    date: new Date(),
+    serialNo: (savedRecord && savedRecord.serialNo) ? savedRecord.serialNo : generateCertificateSerialNo()
+  };
 
   document.getElementById('result-icon').textContent = icon;
   document.getElementById('result-title').textContent = won ? 'SELAMAT, KAISAR!' : 'Permainan Selesai!';
@@ -2698,13 +3346,23 @@ function walkAway() {
   }
   
   // Save record
-  saveGameRecord(
+  const savedRecord = saveGameRecord(
     state.playerName,
     finalTitle,
     finalLevel,
     cl,
     'walk'
   );
+
+  state.currentCertificate = {
+    playerName: state.playerName || 'Pejuang IPS',
+    finalTitle: finalTitle,
+    finalLevel: finalLevel,
+    finalScore: cl,
+    icon: icon,
+    date: new Date(),
+    serialNo: (savedRecord && savedRecord.serialNo) ? savedRecord.serialNo : generateCertificateSerialNo()
+  };
 
   document.getElementById('result-icon').textContent = icon;
   document.getElementById('result-title').textContent = 'Anda Memilih Mundur';
@@ -2714,10 +3372,411 @@ function walkAway() {
   document.getElementById('stat-level').textContent = `${finalLevel} / 15`;
   showScreen('screen-result');
 }
+
 function quitGame() {
   stopTimer();
   pauseBgm();
   showScreen('screen-start');
+}
+
+/* ═══════════════════════════════════════════
+   ROYAL CERTIFICATE ENGINE (Canvas HD & PDF)
+   ═══════════════════════════════════════════ */
+function generateCertificateSerialNo(d) {
+  const dateObj = d ? new Date(d) : new Date();
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const day = String(dateObj.getDate()).padStart(2, '0');
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `KSR-IPS/${y}/${m}/${day}-${rand}`;
+}
+
+function getCertificateDetails(cert) {
+  const certData = cert || state.currentCertificate || {};
+  const pName = (certData.playerName || certData.name || state.playerName || 'Pejuang IPS').trim();
+  const title = certData.finalTitle || certData.title || 'Rakyat Jelata';
+  const level = certData.finalLevel || certData.level || 1;
+  const score = certData.finalScore !== undefined ? certData.finalScore : (certData.score !== undefined ? certData.score : 0);
+  const icon = certData.icon || getRankIcon(title, level);
+  const serialNo = certData.serialNo || generateCertificateSerialNo();
+  
+  let predicate = "Cukup Berbakat (Penantang)";
+  let desc = "Penantang Muda & Pembelajar Aktif Konsep IPS SD";
+  
+  if (level >= 15 || score >= 15 || title.toUpperCase() === 'KAISAR') {
+    predicate = "Istimewa (Summa Cum Laude)";
+    desc = "Penguasa Tertinggi & Penakluk Sempurna Kerajaan IPS";
+  } else if (level >= 10 || score >= 10) {
+    predicate = "Sangat Memuaskan (Magna Cum Laude)";
+    desc = "Bangsawan Agung & Ahli Utama Konsep Dasar IPS SD";
+  } else if (level >= 5 || score >= 5) {
+    predicate = "Memuaskan (Cum Laude)";
+    desc = "Ksatria Tangguh & Pejuang Terampil Konsep Dasar IPS SD";
+  }
+
+  const d = certData.date ? new Date(certData.date) : new Date();
+  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const validDate = isNaN(d.getTime()) ? new Date() : d;
+  const dateFormatted = `Tuban, ${validDate.getDate()} ${months[validDate.getMonth()]} ${validDate.getFullYear()}`;
+
+  return {
+    playerName: pName,
+    title: title,
+    level: level,
+    score: score,
+    icon: icon,
+    serialNo: serialNo,
+    predicate: predicate,
+    desc: desc,
+    dateFormatted: dateFormatted
+  };
+}
+
+let activeCertificateData = null;
+
+function openCertificateModal(customData) {
+  const details = getCertificateDetails(customData);
+  activeCertificateData = details;
+  
+  document.getElementById('cert-player-name').textContent = details.playerName.toUpperCase();
+  document.getElementById('cert-rank-icon').textContent = details.icon;
+  document.getElementById('cert-rank-title').textContent = details.title.toUpperCase();
+  document.getElementById('cert-rank-desc').textContent = details.desc;
+  document.getElementById('cert-stat-score').textContent = `${details.score} / 15 Soal Benar`;
+  document.getElementById('cert-stat-level').textContent = `Level ${details.level} / 15`;
+  document.getElementById('cert-stat-predicate').textContent = details.predicate;
+  const dateEl = document.getElementById('cert-date-val');
+  if (dateEl) dateEl.textContent = details.dateFormatted;
+  
+  document.getElementById('modal-certificate').classList.add('active');
+}
+
+function openCertificateModalFromHistory(id) {
+  const history = getHistory();
+  const item = history.find(h => h.id === id);
+  if (item) {
+    openCertificateModal(item);
+  }
+}
+
+function printCertificatePDF() {
+  window.print();
+}
+
+function downloadCertificatePNG() {
+  const details = activeCertificateData || getCertificateDetails();
+  
+  const canvas = document.createElement('canvas');
+  const width = 2400;
+  const height = 1700;
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  // 1. Background deep royal gradient
+  const bgGrad = ctx.createRadialGradient(width / 2, height * 0.35, 100, width / 2, height / 2, width * 0.7);
+  bgGrad.addColorStop(0, '#101d4a');
+  bgGrad.addColorStop(0.55, '#080f2c');
+  bgGrad.addColorStop(1, '#030614');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, width, height);
+
+  // 2. Outer Ornate Golden Borders
+  ctx.save();
+  ctx.strokeStyle = '#ffd700';
+  ctx.lineWidth = 14;
+  ctx.strokeRect(40, 40, width - 80, height - 80);
+
+  ctx.strokeStyle = 'rgba(255, 215, 0, 0.45)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(60, 60, width - 120, height - 120);
+
+  ctx.strokeStyle = 'rgba(0, 229, 255, 0.3)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(80, 80, width - 160, height - 160);
+  ctx.restore();
+
+  // 3. Corner Ornaments
+  function drawCornerDecor(x, y, flipX, flipY) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+    ctx.strokeStyle = '#ffd700';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 70);
+    ctx.lineTo(0, 0);
+    ctx.lineTo(70, 0);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#ffe55a';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(15, 55);
+    ctx.lineTo(15, 15);
+    ctx.lineTo(55, 15);
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffd700';
+    ctx.beginPath();
+    ctx.arc(35, 35, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  drawCornerDecor(95, 95, false, false);
+  drawCornerDecor(width - 95, 95, true, false);
+  drawCornerDecor(95, height - 95, false, true);
+  drawCornerDecor(width - 95, height - 95, true, true);
+
+  // 4. Center Watermark Crown
+  ctx.save();
+  ctx.font = '360px "Cinzel", "Outfit", "Segoe UI Emoji", serif';
+  ctx.fillStyle = 'rgba(255, 215, 0, 0.035)';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('👑', width / 2, height / 2 - 20);
+  ctx.restore();
+
+  // 5. Header Emblem & Titles
+  ctx.save();
+  ctx.textAlign = 'center';
+
+  ctx.font = '80px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+  ctx.fillText('✨  👑  ✨', width / 2, 220);
+
+  ctx.font = 'bold 30px "Cinzel", "Times New Roman", serif';
+  ctx.fillStyle = '#fff5c0';
+  ctx.fillText('KERAJAAN ILMU PENGETAHUAN SOSIAL', width / 2, 290);
+
+  ctx.font = '900 68px "Cinzel", "Times New Roman", serif';
+  const titleGrad = ctx.createLinearGradient(width / 2 - 350, 0, width / 2 + 350, 0);
+  titleGrad.addColorStop(0, '#fff5c0');
+  titleGrad.addColorStop(0.35, '#ffd700');
+  titleGrad.addColorStop(0.7, '#ff9500');
+  titleGrad.addColorStop(1, '#00e5ff');
+  ctx.fillStyle = titleGrad;
+  ctx.shadowColor = 'rgba(255, 215, 0, 0.4)';
+  ctx.shadowBlur = 25;
+  ctx.fillText('PIAGAM GELAR KEHORMATAN', width / 2, 385);
+  ctx.shadowBlur = 0;
+
+  ctx.font = '600 24px "Cinzel", "Outfit", sans-serif';
+  ctx.fillStyle = 'rgba(240, 240, 245, 0.75)';
+  ctx.fillText('TITAH DIANUGERAHKAN DENGAN SEGALA KEMULIAAN KEPADA:', width / 2, 450);
+
+  // 6. Recipient Player Name
+  ctx.font = '900 78px "Cinzel", "Times New Roman", serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = 'rgba(0, 229, 255, 0.5)';
+  ctx.shadowBlur = 30;
+  ctx.fillText(details.playerName.toUpperCase(), width / 2, 570);
+  ctx.shadowBlur = 0;
+
+  const divGrad = ctx.createLinearGradient(width / 2 - 250, 0, width / 2 + 250, 0);
+  divGrad.addColorStop(0, 'transparent');
+  divGrad.addColorStop(0.5, '#ffd700');
+  divGrad.addColorStop(1, 'transparent');
+  ctx.strokeStyle = divGrad;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(width / 2 - 250, 610);
+  ctx.lineTo(width / 2 + 250, 610);
+  ctx.stroke();
+
+  // 7. Statement Text
+  ctx.font = '500 28px "Outfit", "Inter", sans-serif';
+  ctx.fillStyle = 'rgba(240, 240, 245, 0.88)';
+  ctx.fillText('Atas ketangkasan nalar, dedikasi pemikiran, dan ketuntasan penguasaan materi Konsep Dasar IPS SD,', width / 2, 680);
+  ctx.fillText('dengan ini resmi dinobatkan dan menyandang gelar kehormatan kekaisaran:', width / 2, 725);
+
+  // 8. Royal Rank Honor Badge Box
+  const badgeW = 780;
+  const badgeH = 150;
+  const badgeX = width / 2 - badgeW / 2;
+  const badgeY = 780;
+
+  ctx.save();
+  const boxGrad = ctx.createLinearGradient(badgeX, badgeY, badgeX + badgeW, badgeY + badgeH);
+  boxGrad.addColorStop(0, 'rgba(255, 215, 0, 0.18)');
+  boxGrad.addColorStop(0.5, 'rgba(0, 229, 255, 0.12)');
+  boxGrad.addColorStop(1, 'rgba(255, 215, 0, 0.18)');
+  ctx.fillStyle = boxGrad;
+  ctx.strokeStyle = '#ffd700';
+  ctx.lineWidth = 3;
+  ctx.shadowColor = 'rgba(255, 215, 0, 0.35)';
+  ctx.shadowBlur = 25;
+
+  ctx.beginPath();
+  ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 75);
+  ctx.fill();
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  ctx.font = '64px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(details.icon, badgeX + 45, badgeY + 100);
+
+  ctx.font = '900 48px "Cinzel", "Times New Roman", serif';
+  ctx.fillStyle = '#ffe55a';
+  ctx.fillText(details.title.toUpperCase(), badgeX + 135, badgeY + 68);
+
+  ctx.font = '600 24px "Outfit", "Inter", sans-serif';
+  ctx.fillStyle = '#00e5ff';
+  ctx.fillText(details.desc, badgeX + 135, badgeY + 112);
+  ctx.restore();
+
+  // 9. Three Meta Stat Cards
+  const stats = [
+    { label: 'PENCAPAIAN SKOR', val: `${details.score} / 15 Soal Benar` },
+    { label: 'TINGKAT LEVEL', val: `Level ${details.level} / 15` },
+    { label: 'PREDIKAT', val: details.predicate }
+  ];
+  const cardW = 340;
+  const cardH = 105;
+  const cardGap = 40;
+  const totalCardsW = (cardW * 3) + (cardGap * 2);
+  const startCardX = (width - totalCardsW) / 2;
+  const cardY = 980;
+
+  stats.forEach((st, i) => {
+    const cx = startCardX + i * (cardW + cardGap);
+    ctx.save();
+    ctx.fillStyle = 'rgba(6, 10, 30, 0.85)';
+    ctx.strokeStyle = 'rgba(0, 229, 255, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(cx, cardY, cardW, cardH, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 18px "Cinzel", sans-serif';
+    ctx.fillStyle = 'rgba(240, 240, 245, 0.6)';
+    ctx.fillText(st.label, cx + cardW / 2, cardY + 38);
+
+    ctx.font = 'bold 24px "Outfit", sans-serif';
+    ctx.fillStyle = '#ffd700';
+    ctx.fillText(st.val, cx + cardW / 2, cardY + 76);
+    ctx.restore();
+  });
+
+  // 10. Footer Divider & Section
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255, 215, 0, 0.3)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(140, 1140);
+  ctx.lineTo(width - 140, 1140);
+  ctx.stroke();
+
+  // Footer Left: Royal 3D Gold Seal Stamp (Enlarged Diameter)
+  const sealX = 290;
+  const sealY = 1245;
+  const sealR = 125;
+
+  const sealGrad = ctx.createRadialGradient(sealX - 35, sealY - 35, 15, sealX, sealY, sealR);
+  sealGrad.addColorStop(0, '#fff3b0');
+  sealGrad.addColorStop(0.4, '#ffd700');
+  sealGrad.addColorStop(0.8, '#b8860b');
+  sealGrad.addColorStop(1, '#6b4700');
+
+  ctx.save();
+  ctx.fillStyle = sealGrad;
+  ctx.shadowColor = 'rgba(255, 215, 0, 0.55)';
+  ctx.shadowBlur = 30;
+  ctx.beginPath();
+  ctx.arc(sealX, sealY, sealR, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  ctx.strokeStyle = '#fff5c0';
+  ctx.lineWidth = 5;
+  ctx.stroke();
+
+  ctx.strokeStyle = '#5a3800';
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([8, 8]);
+  ctx.beginPath();
+  ctx.arc(sealX, sealY, sealR - 16, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.font = '72px "Segoe UI Emoji", sans-serif';
+  ctx.fillText('👑', sealX, sealY - 14);
+
+  ctx.font = '900 15px "Cinzel", "Times New Roman", serif';
+  ctx.fillStyle = '#3a2000';
+  ctx.fillText('SIAPA INGIN MENJADI', sealX, sealY + 44);
+
+  ctx.font = '900 19px "Cinzel", "Times New Roman", serif';
+  ctx.fillStyle = '#201000';
+  ctx.fillText('KAISAR IPS', sealX, sealY + 72);
+  ctx.restore();
+
+  // Footer Right: Date (above signature), Signature Initials "MFS", Underline, Name & Title
+  const signCenterX = width - 280;
+  ctx.textAlign = 'center';
+
+  // Date on top of signature
+  ctx.font = '22px "Outfit", sans-serif';
+  ctx.fillStyle = 'rgba(240, 240, 245, 0.85)';
+  ctx.fillText(details.dateFormatted, signCenterX, 1165);
+
+  // Signature Initials "MFS"
+  ctx.font = 'italic bold 58px "Brush Script MT", "Dancing Script", cursive, sans-serif';
+  ctx.fillStyle = '#00e5ff';
+  ctx.shadowColor = 'rgba(0, 229, 255, 0.45)';
+  ctx.shadowBlur = 12;
+  ctx.fillText('MFS', signCenterX - 15, 1225);
+  ctx.shadowBlur = 0;
+
+  // VERIFIED Stamp (Enlarged and bold)
+  ctx.save();
+  ctx.translate(signCenterX + 85, 1205);
+  ctx.rotate(10 * Math.PI / 180);
+  ctx.strokeStyle = '#00e676';
+  ctx.lineWidth = 3;
+  ctx.fillStyle = 'rgba(0, 230, 118, 0.12)';
+  ctx.beginPath();
+  ctx.roundRect(-45, -16, 90, 32, 6);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#00e676';
+  ctx.font = '900 16px "Outfit", sans-serif';
+  ctx.shadowColor = 'rgba(0, 230, 118, 0.5)';
+  ctx.shadowBlur = 8;
+  ctx.fillText('VERIFIED', 0, 6);
+  ctx.restore();
+
+  // Underline beneath signature
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(signCenterX - 140, 1248);
+  ctx.lineTo(signCenterX + 140, 1248);
+  ctx.stroke();
+
+  // Name
+  ctx.font = 'bold 26px "Cinzel", "Times New Roman", serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText('Mario Fahmi Syahrial', signCenterX, 1280);
+
+  // Title
+  ctx.font = '20px "Outfit", sans-serif';
+  ctx.fillStyle = 'rgba(240, 240, 245, 0.65)';
+  ctx.fillText('Pengembang & Penguji Materi IPS SD', signCenterX, 1312);
+  ctx.restore();
+
+  // 11. Trigger Download File PNG
+  const safePlayer = details.playerName.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const safeTitle = details.title.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const fileName = `Sertifikat_Kaisar_IPS_${safePlayer}_${safeTitle}.png`;
+  
+  const link = document.createElement('a');
+  link.download = fileName;
+  link.href = canvas.toDataURL('image/png', 1.0);
+  link.click();
 }
 
 function goToHome() {
